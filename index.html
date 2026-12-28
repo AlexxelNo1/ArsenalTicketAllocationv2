@@ -16,6 +16,9 @@
       --inner-bg: #f6f8fa;
       --pitch-bg: #2d6a4f;
       --pitch-line: rgba(255,255,255,0.35);
+      --banner-bg: #fffbeb;
+      --banner-border: #f59e0b;
+      --banner-text: #92400e;
     }
 
     :root[data-theme="dark"] {
@@ -29,6 +32,9 @@
       --inner-bg: #0d1117;
       --pitch-bg: #1b4332;
       --pitch-line: rgba(255,255,255,0.25);
+      --banner-bg: rgba(245, 158, 11, 0.12);
+      --banner-border: rgba(245, 158, 11, 0.45);
+      --banner-text: #fcd34d;
     }
 
     :root {
@@ -36,14 +42,17 @@
       --afc-dark-red: #9e0005;
       --afc-navy: #023474;
       --afc-gold: #9c824a;
+      --cat-a-plus: #be123c;
       --cat-a: #ef4444;
+      --cat-b-plus: #6366f1;
       --cat-b: #3b82f6;
       --cat-c: #10b981;
       --cat-ucl: #f59e0b;
+      --cat-tbc: #64748b;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text-main); padding: 16px 12px; display: flex; justify-content: center; }
+    body { background: var(--bg); color: var(--text-main); padding: 16px 12px 72px; display: flex; justify-content: center; }
     .container { width: 100%; max-width: 1100px; display: flex; flex-direction: column; gap: 16px; }
 
     header {
@@ -75,10 +84,19 @@
       align-items: center;
       gap: 6px;
       transition: 0.15s;
+      text-decoration: none;
     }
     .btn:hover { background: #b50006; }
     .btn-secondary { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); color: #fff; }
     .btn-secondary:hover { background: rgba(255,255,255,0.25); }
+    .btn-sync {
+      background: var(--card-bg);
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+    }
+    .btn-sync:hover { background: var(--hover-bg); border-color: var(--cat-b); }
+    .btn-sync:disabled { opacity: 0.65; cursor: wait; }
+    .btn-sm { padding: 5px 10px; font-size: 0.74rem; border-radius: 6px; }
     .btn-wa { background: #25d366; color: #000; font-weight: 700; }
     .btn-wa:hover { background: #20ba5a; }
     .btn-pass-wa {
@@ -93,9 +111,18 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      white-space: nowrap;
     }
 
-    .nav-tabs { display: flex; gap: 8px; border-bottom: 2px solid var(--card-border); padding-bottom: 8px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .sync-icon { display: inline-block; }
+    .syncing .sync-icon { animation: spin 0.9s linear infinite; }
+
+    .sync-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .last-sync-label { font-size: 0.74rem; color: var(--text-sub); }
+    .last-sync-label.err { color: #ef4444; font-weight: 600; }
+
+    .nav-tabs { display: flex; gap: 8px; border-bottom: 2px solid var(--card-border); padding-bottom: 8px; flex-wrap: wrap; }
     .nav-tab {
       background: transparent;
       border: none;
@@ -166,7 +193,7 @@
     }
 
     .next-match-box { display: flex; flex-direction: column; gap: 6px; }
-    .next-match-header { display: flex; justify-content: space-between; align-items: center; }
+    .next-match-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .next-match-title { font-size: 0.95rem; font-weight: 700; }
     .next-attendee-tag {
       font-size: 0.72rem;
@@ -205,7 +232,7 @@
       border-radius: 8px;
       font-size: 0.85rem;
     }
-    
+
     .view-toggle {
       display: inline-flex;
       background: var(--card-bg);
@@ -224,14 +251,63 @@
     }
     .view-btn.active { background: var(--hover-bg); color: var(--text-main); }
 
-    .cat-tag { font-size: 0.68rem; font-weight: 800; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; }
-    .cat-A { background: rgba(239, 68, 68, 0.15); color: var(--cat-a); border: 1px solid rgba(239, 68, 68, 0.3); }
-    .cat-B { background: rgba(59, 130, 246, 0.15); color: var(--cat-b); border: 1px solid rgba(59, 130, 246, 0.3); }
-    .cat-C { background: rgba(16, 185, 129, 0.15); color: var(--cat-c); border: 1px solid rgba(16, 185, 129, 0.3); }
-    .cat-UCL { background: rgba(245, 158, 11, 0.15); color: var(--cat-ucl); border: 1px solid rgba(245, 158, 11, 0.3); }
-    .loc-tag { font-size: 0.68rem; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
+    .tbc-banner {
+      background: var(--banner-bg);
+      border: 1px solid var(--banner-border);
+      color: var(--banner-text);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+    }
+    .tbc-banner.error {
+      background: rgba(239, 68, 68, 0.1);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #ef4444;
+    }
+    .tbc-banner-text { display: flex; flex-direction: column; gap: 2px; }
+    .tbc-banner-sub { font-size: 0.75rem; opacity: 0.9; }
+    .tbc-banner-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+    .cat-tag, .cat-select {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+    .cat-select {
+      cursor: pointer;
+      outline: none;
+      font-family: inherit;
+      padding-right: 4px;
+    }
+    .cat-select option {
+      background: var(--card-bg);
+      color: var(--text-main);
+      font-weight: 600;
+    }
+    .cat-A-plus { background: rgba(190, 18, 60, 0.16); color: var(--cat-a-plus); border: 1px solid rgba(190, 18, 60, 0.4); }
+    .cat-A { background: rgba(239, 68, 68, 0.15); color: var(--cat-a); border: 1px solid rgba(239, 68, 68, 0.35); }
+    .cat-B-plus { background: rgba(99, 102, 241, 0.16); color: var(--cat-b-plus); border: 1px solid rgba(99, 102, 241, 0.4); }
+    .cat-B { background: rgba(59, 130, 246, 0.15); color: var(--cat-b); border: 1px solid rgba(59, 130, 246, 0.35); }
+    .cat-C { background: rgba(16, 185, 129, 0.15); color: var(--cat-c); border: 1px solid rgba(16, 185, 129, 0.35); }
+    .cat-UCL { background: rgba(245, 158, 11, 0.15); color: var(--cat-ucl); border: 1px solid rgba(245, 158, 11, 0.35); }
+    .cat-TBC { background: rgba(100, 116, 139, 0.15); color: var(--cat-tbc); border: 1px dashed rgba(100, 116, 139, 0.55); }
+    .cat-NA { background: var(--inner-bg); color: var(--text-sub); border: 1px solid var(--card-border); }
+
+    .loc-tag { font-size: 0.68rem; font-weight: 800; padding: 3px 6px; border-radius: 4px; text-align: center; }
     .loc-H { background: #db0007; color: #fff; }
     .loc-A { background: #334155; color: #fff; }
+    .comp-pill { font-size: 0.7rem; color: var(--text-sub); font-weight: 600; }
 
     .matches-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
     .fixture-card {
@@ -246,14 +322,15 @@
       cursor: pointer;
     }
     .fixture-card:hover { border-color: var(--cat-b); }
-    
-    .card-top { display: flex; justify-content: space-between; align-items: center; }
+
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .badges-row { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
     .teams-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .team-details { flex: 1; }
     .team-name { font-size: 1.05rem; font-weight: 700; }
     .match-meta { font-size: 0.78rem; color: var(--text-sub); margin-top: 2px; }
     .team-crest { width: 38px; height: 38px; object-fit: contain; flex-shrink: 0; }
-    
+
     .alloc-box {
       background: var(--inner-bg);
       border: 1px solid var(--card-border);
@@ -284,13 +361,28 @@
       border-radius: 10px;
       padding: 12px 16px;
       display: grid;
-      grid-template-columns: 90px 1.5fr 44px 1fr auto auto;
+      grid-template-columns: 118px 1.4fr 38px 1fr auto auto;
       align-items: center;
       gap: 12px;
       cursor: pointer;
     }
     .list-item:hover { border-color: var(--cat-b); }
-    @media (max-width: 768px) { .list-item { grid-template-columns: 1fr; gap: 8px; } }
+    .list-badges { display: flex; flex-direction: column; gap: 4px; }
+    .list-cat-row { display: flex; gap: 4px; align-items: center; }
+    @media (max-width: 768px) {
+      .list-item { grid-template-columns: 1fr; gap: 8px; }
+      .list-badges { flex-direction: row; align-items: center; flex-wrap: wrap; }
+    }
+
+    .empty-state {
+      background: var(--card-bg);
+      border: 1px dashed var(--card-border);
+      border-radius: 12px;
+      padding: 28px;
+      text-align: center;
+      color: var(--text-sub);
+      font-size: 0.88rem;
+    }
 
     .modal-overlay {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75);
@@ -312,7 +404,7 @@
       flex-direction: column;
       gap: 16px;
     }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--card-border); padding-bottom: 12px; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--card-border); padding-bottom: 12px; gap: 10px; }
     .modal-title { display: flex; align-items: center; gap: 12px; }
     .modal-title h3 { font-size: 1.25rem; font-weight: 800; }
     .modal-close { background: none; border: none; font-size: 1.4rem; color: var(--text-sub); cursor: pointer; }
@@ -326,17 +418,13 @@
       flex-direction: column;
       gap: 12px;
     }
-    .stats-table-full {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.78rem;
-    }
+    .stats-table-full { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
     .stats-table-full tr { border-bottom: 1px solid var(--card-border); }
     .stats-table-full td { padding: 6px 4px; }
     .stats-table-full td.center-lbl { text-align: center; color: var(--text-sub); font-weight: 700; text-transform: uppercase; font-size: 0.7rem; }
     .stats-table-full td.val-afc { text-align: left; font-weight: 800; color: var(--afc-red); width: 35%; }
     .stats-table-full td.val-opp { text-align: right; font-weight: 800; color: var(--cat-b); width: 35%; }
-    
+
     .rating-badge { padding: 2px 6px; border-radius: 4px; font-size: 0.72rem; font-weight: 800; color: #fff; }
     .rating-high { background: #10b981; }
     .rating-med { background: #3b82f6; }
@@ -372,9 +460,35 @@
     .stat-tally-box .num { font-size: 1.6rem; font-weight: 800; }
     .stat-tally-box .lbl { font-size: 0.72rem; text-transform: uppercase; color: var(--text-sub); margin-top: 2px; }
 
-    .stats-table { width: 100%; border-collapse: collapse; background: var(--card-bg); border-radius: 12px; overflow: hidden; border: 1px solid var(--card-border); }
-    .stats-table th, .stats-table td { padding: 10px 14px; text-align: left; font-size: 0.85rem; border-bottom: 1px solid var(--card-border); }
-    .stats-table th { background: var(--inner-bg); color: var(--text-sub); text-transform: uppercase; font-size: 0.72rem; }
+    .table-scroll { width: 100%; overflow-x: auto; border-radius: 12px; border: 1px solid var(--card-border); background: var(--card-bg); }
+    .stats-table { width: 100%; border-collapse: collapse; background: var(--card-bg); min-width: 520px; }
+    .stats-table th, .stats-table td { padding: 10px 12px; text-align: left; font-size: 0.84rem; border-bottom: 1px solid var(--card-border); }
+    .stats-table tr:last-child td { border-bottom: none; }
+    .stats-table th { background: var(--inner-bg); color: var(--text-sub); text-transform: uppercase; font-size: 0.7rem; }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #1f2328;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 2000;
+      max-width: min(92vw, 640px);
+      text-align: center;
+      border-left: 4px solid #10b981;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.warn { border-left-color: #f59e0b; }
+    .toast.err { border-left-color: #ef4444; }
   </style>
 </head>
 <body>
@@ -413,11 +527,11 @@
           <h2>Next Match Kickoff</h2>
           <div class="next-match-box">
             <div class="next-match-header">
-              <span class="next-match-title" id="nextMatchOpponent">vs SSC Napoli (A)</span>
-              <span class="cat-tag cat-UCL" id="nextMatchCategory">UCL</span>
+              <span class="next-match-title" id="nextMatchOpponent">Loading...</span>
+              <span class="cat-tag cat-TBC" id="nextMatchCategory">—</span>
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">
-              <span style="font-size:0.75rem; color:var(--text-sub);" id="nextMatchDateTime">Wed 09 Sep 2026 • 20:00 BST</span>
+              <span style="font-size:0.75rem; color:var(--text-sub);" id="nextMatchDateTime">—</span>
               <span class="next-attendee-tag" id="nextMatchAttendeeBadge">Pass: Unassigned</span>
             </div>
             <div class="countdown-grid">
@@ -452,22 +566,25 @@
             <option value="AWAY">✈️ Away Matches Only</option>
           </select>
 
-          <select id="filterSelect" class="filter-select" onchange="renderMatches()">
-            <option value="ALL">All Competitions</option>
-            <option value="UCL">UEFA Champions League</option>
-            <option value="CAT_A">Category A Only</option>
-            <option value="CAT_B">Category B Only</option>
-            <option value="CAT_C">Category C Only</option>
-            <option value="UNASSIGNED">Unassigned Only</option>
-          </select>
+          <select id="filterSelect" class="filter-select" onchange="renderMatches()"></select>
 
           <div class="view-toggle">
             <button id="viewGridBtn" class="view-btn active" onclick="setView('grid')">⊞ Grid</button>
             <button id="viewListBtn" class="view-btn" onclick="setView('list')">☰ List</button>
           </div>
         </div>
-        <button class="btn btn-secondary" onclick="fetchLiveScheduleData(true)">🔄 Sync Live Data</button>
+
+        <div class="sync-wrap">
+          <span id="lastSyncLabel" class="last-sync-label">Not synced yet</span>
+          <button id="refreshBtn" class="btn btn-sync" onclick="refreshAllData({ force: true })">
+            <span class="sync-icon">🔄</span>
+            <span id="refreshBtnText">Refresh Data</span>
+          </button>
+        </div>
       </div>
+
+      <!-- TBC / Quota Checker Banner -->
+      <div id="tbcBanner" class="tbc-banner" style="display:none;"></div>
 
       <div id="matchesContainer"></div>
     </div>
@@ -478,37 +595,44 @@
 
       <div class="panel">
         <h2 style="font-size:0.85rem; text-transform:uppercase; color:var(--text-sub); letter-spacing:1px; margin-bottom:10px;">Attendee Allocation Summary</h2>
-        <table class="stats-table">
-          <thead>
-            <tr>
-              <th>Member</th>
-              <th>Total Claimed</th>
-              <th>Category A</th>
-              <th>Category B</th>
-              <th>Category C</th>
-              <th>UCL / Cup Ties</th>
-            </tr>
-          </thead>
-          <tbody id="memberStatsTableBody"></tbody>
-        </table>
+        <div class="table-scroll">
+          <table class="stats-table">
+            <thead>
+              <tr>
+                <th>Member</th>
+                <th>Total</th>
+                <th>Cat A+</th>
+                <th>Cat A</th>
+                <th>Cat B+</th>
+                <th>Cat B</th>
+                <th>Cat C</th>
+                <th>Home TBC</th>
+                <th>Away</th>
+              </tr>
+            </thead>
+            <tbody id="memberStatsTableBody"></tbody>
+          </table>
+        </div>
       </div>
 
       <div class="panel">
         <h2 style="font-size:0.85rem; text-transform:uppercase; color:var(--text-sub); letter-spacing:1px; margin-bottom:10px;">Who Is Going to Which Match</h2>
-        <table class="stats-table">
-          <thead>
-            <tr>
-              <th>Fixture</th>
-              <th>Venue</th>
-              <th>Category</th>
-              <th>Date & Kickoff</th>
-              <th>Competition</th>
-              <th>Attendee Going</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="attendeeLogTableBody"></tbody>
-        </table>
+        <div class="table-scroll">
+          <table class="stats-table">
+            <thead>
+              <tr>
+                <th>Fixture</th>
+                <th>Venue</th>
+                <th>Category</th>
+                <th>Date & Kickoff</th>
+                <th>Competition</th>
+                <th>Attendee Going</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="attendeeLogTableBody"></tbody>
+          </table>
+        </div>
       </div>
     </div>
   </div>
@@ -523,12 +647,14 @@
         </div>
         <button class="modal-close" onclick="closeFullTableModal()">×</button>
       </div>
-      <table class="stats-table">
-        <thead>
-          <tr><th style="width:36px;">Pos</th><th>Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr>
-        </thead>
-        <tbody id="fullTableModalBody"></tbody>
-      </table>
+      <div class="table-scroll">
+        <table class="stats-table">
+          <thead>
+            <tr><th style="width:36px;">Pos</th><th>Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr>
+          </thead>
+          <tbody id="fullTableModalBody"></tbody>
+        </table>
+      </div>
     </div>
   </div>
 
@@ -543,7 +669,8 @@
             <div id="modalMeta" style="font-size:0.8rem; color:var(--text-sub);"></div>
           </div>
         </div>
-        <div style="display:flex; align-items:center; gap:8px;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div id="modalCatSlot"></div>
           <div id="modalWaBtnSlot"></div>
           <button class="modal-close" onclick="closeModal()">×</button>
         </div>
@@ -554,7 +681,7 @@
           <span id="postMatchScore"></span>
           <span style="color:#10b981;">Official Match Data</span>
         </div>
-        
+
         <table class="stats-table-full" id="postMatchStatsTable"></table>
 
         <div id="postMatchRatingsContainer" style="margin-top:6px;">
@@ -579,15 +706,19 @@
 
       <div style="display:flex; flex-direction:column; gap:8px;">
         <h2 style="font-size:0.8rem; text-transform:uppercase; color:var(--text-sub); letter-spacing:1px;">⚔️ Head-to-Head History</h2>
-        <table class="stats-table">
-          <thead>
-            <tr><th>Date</th><th>Competition</th><th>Match Result</th><th>Outcome</th></tr>
-          </thead>
-          <tbody id="modalH2H"></tbody>
-        </table>
+        <div class="table-scroll">
+          <table class="stats-table">
+            <thead>
+              <tr><th>Date</th><th>Competition</th><th>Match Result</th><th>Outcome</th></tr>
+            </thead>
+            <tbody id="modalH2H"></tbody>
+          </table>
+        </div>
       </div>
     </div>
   </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <!-- SCRIPT -->
   <script type="module">
@@ -595,8 +726,11 @@
     import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
     const API_FOOTBALL_KEY = "12277d2d4a0fc87e56c3b79df6e653b9";
-    const ARSENAL_TEAM_ID = 42; 
+    const ARSENAL_TEAM_ID = 42;
     const CURRENT_SEASON = 2026;
+    const AUTO_REFRESH_TTL_MS = 30 * 60 * 1000; // 30 minutes
+    const CATEGORIES_JSON_URL = "./categories.json";
+    const ARSENAL_CATEGORIES_URL = "https://www.arsenal.com/news/match-categories-akM0b6z9Drrk";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBi69vvdcWs2DR3tH6LRhyRDSZWpmPxdb8",
@@ -613,6 +747,233 @@
     const docRef = doc(db, "app_state", "season_2026_2027");
 
     const COLORS = ['#db0007', '#2563eb', '#059669', '#d97706', '#9333ea', '#ec4899'];
+    const VALID_HOME_CATS = ['A+', 'A', 'B+', 'B', 'C'];
+    const PL_HOME_QUOTA = { A: 5, 'B+': 2, B: 9, C: 3 }; // 19 PL home games for 2026/27
+
+    const CATEGORY_PRICES = {
+      'A+': '£90.00–£168.00',
+      'A':  '£78.00–£145.50',
+      'B+': '£61.20–£115.40',
+      'B':  '£44.80–£84.00',
+      'C':  '£31.80–£59.00',
+      'TBC': 'Not yet released',
+      'N/A': 'Away fixture'
+    };
+
+    // Official 2026/27 seed categories verified from arsenal.com/news/match-categories-akM0b6z9Drrk
+    const SEED_CATEGORIES = {
+      'PL|coventry city': 'C',
+      'PL|chelsea': 'A',
+      'PL|leeds united': 'B',
+      'PL|everton': 'B',
+      'PL|hull city': 'C',
+      'PL|manchester city': 'A',
+      'PL|bournemouth': 'B',
+      'PL|manchester united': 'A',
+      'PL|ipswich town': 'C',
+      'PL|brentford': 'B',
+      'PL|newcastle united': 'B',
+      'PL|liverpool': 'A',
+      'PL|fulham': 'TBC',
+      'PL|crystal palace': 'TBC',
+      'PL|sunderland': 'TBC',
+      'PL|aston villa': 'TBC',
+      'PL|tottenham hotspur': 'TBC',
+      'PL|nottingham forest': 'TBC',
+      'PL|brighton and hove albion': 'TBC',
+      'UCL|lille': 'B',
+      'UCL|borussia dortmund': 'B',
+      'UCL|real madrid': 'A',
+      'UCL|sabah': 'C'
+    };
+
+    const TEAM_ALIASES = {
+      'man city': 'manchester city',
+      'manchester city': 'manchester city',
+      'man utd': 'manchester united',
+      'man united': 'manchester united',
+      'manchester utd': 'manchester united',
+      'manchester united': 'manchester united',
+      'spurs': 'tottenham hotspur',
+      'tottenham': 'tottenham hotspur',
+      'tottenham hotspur': 'tottenham hotspur',
+      'nottm forest': 'nottingham forest',
+      'nott m forest': 'nottingham forest',
+      'nottingham forest': 'nottingham forest',
+      'brighton': 'brighton and hove albion',
+      'brighton hove albion': 'brighton and hove albion',
+      'brighton and hove albion': 'brighton and hove albion',
+      'leeds': 'leeds united',
+      'leeds united': 'leeds united',
+      'newcastle': 'newcastle united',
+      'newcastle united': 'newcastle united',
+      'bournemouth': 'bournemouth',
+      'afc bournemouth': 'bournemouth',
+      'coventry': 'coventry city',
+      'coventry city': 'coventry city',
+      'hull': 'hull city',
+      'hull city': 'hull city',
+      'ipswich': 'ipswich town',
+      'ipswich town': 'ipswich town',
+      'lille': 'lille',
+      'losc lille': 'lille',
+      'borussia dortmund': 'borussia dortmund',
+      'dortmund': 'borussia dortmund',
+      'real madrid': 'real madrid',
+      'real madrid cf': 'real madrid',
+      'sabah': 'sabah',
+      'sabah fk': 'sabah',
+      'bayern munich': 'bayern munich',
+      'fc bayern munich': 'bayern munich',
+      'bayern munchen': 'bayern munich',
+      'napoli': 'napoli',
+      'ssc napoli': 'napoli',
+      'slavia prague': 'slavia prague',
+      'sk slavia prague': 'slavia prague',
+      'slavia praha': 'slavia prague',
+      'real betis': 'real betis'
+    };
+
+    const LS_KEYS = {
+      categories: 'afc_remote_categories_2627',
+      fixtures: 'afc_cached_fixtures_2627',
+      standings: 'afc_cached_standings_2627',
+      lastSync: 'afc_last_sync_2627'
+    };
+
+    function escapeHtml(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function safeLsGet(key) {
+      try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch { return null; }
+    }
+    function safeLsSet(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    }
+
+    function compCode(comp = '') {
+      const c = String(comp).toLowerCase();
+      if (c.includes('premier league') || c === 'pl') return 'PL';
+      if (c.includes('champions') || c === 'ucl') return 'UCL';
+      if (c.includes('fa cup') || c === 'fac') return 'FAC';
+      if (c.includes('efl') || c.includes('carabao') || c.includes('league cup')) return 'EFL';
+      if (c.includes('europa') || c === 'uel') return 'UEL';
+      return 'OTHER';
+    }
+
+    function normalizeTeam(name = '') {
+      const cleaned = String(name)
+        .toLowerCase()
+        .replace(/&/g, ' and ')
+        .replace(/['’‘.]/g, '')
+        .replace(/\b(a\s?fc|fc|cf|fk|losc|ssc|sk)\b/g, ' ')
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim();
+      return TEAM_ALIASES[cleaned] || cleaned;
+    }
+
+    function catKey(comp, opp) {
+      return `${compCode(comp)}|${normalizeTeam(opp)}`;
+    }
+
+    function matchFixtureKey(comp, venue, opp) {
+      return `${compCode(comp)}|${venue}|${normalizeTeam(opp)}`;
+    }
+
+    function catClass(cat = 'TBC') {
+      if (cat === 'A+') return 'A-plus';
+      if (cat === 'B+') return 'B-plus';
+      if (cat === 'A' || cat === 'B' || cat === 'C') return cat;
+      if (cat === 'UCL') return 'UCL';
+      if (cat === 'N/A') return 'NA';
+      return 'TBC';
+    }
+
+    function formatCatLabel(cat = 'TBC') {
+      if (cat === 'N/A') return 'Away';
+      if (cat === 'TBC') return 'TBC';
+      return `Cat ${cat}`;
+    }
+
+    function formatLondonDateTime(dateObj) {
+      const date = dateObj.toLocaleDateString('en-GB', {
+        weekday: 'short',
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        timeZone: 'Europe/London'
+      });
+      const time = dateObj.toLocaleTimeString('en-GB', {
+        hour: '2-digit',
+        minute: '2-digit',
+        timeZone: 'Europe/London',
+        timeZoneName: 'short'
+      });
+      return { date, time };
+    }
+
+    function extractApiError(json) {
+      if (!json || !json.errors) return null;
+      if (Array.isArray(json.errors)) return json.errors.length ? json.errors.join('; ') : null;
+      const vals = Object.values(json.errors).filter(Boolean);
+      return vals.length ? vals.join('; ') : null;
+    }
+
+    let remoteCategories = safeLsGet(LS_KEYS.categories)?.categories || {};
+    let remoteCategoriesUpdatedAt = safeLsGet(LS_KEYS.categories)?.updatedAt || null;
+
+    function resolveAutoCategory(comp, opp, venue) {
+      if (venue !== 'H') return 'N/A';
+      const key = catKey(comp, opp);
+      if (VALID_HOME_CATS.includes(remoteCategories[key])) {
+        return { cat: remoteCategories[key], source: 'remote' };
+      }
+      const seed = SEED_CATEGORIES[key];
+      if (seed && (VALID_HOME_CATS.includes(seed) || seed === 'TBC')) {
+        return { cat: seed, source: 'seed' };
+      }
+      return { cat: 'TBC', source: 'none' };
+    }
+
+    function resolveCategory(comp, opp, venue) {
+      if (venue !== 'H') return { cat: 'N/A', source: 'away', autoCat: 'N/A' };
+      const key = catKey(comp, opp);
+      const auto = resolveAutoCategory(comp, opp, venue);
+      const override = state.categoryOverrides && state.categoryOverrides[key];
+      if (override && (VALID_HOME_CATS.includes(override) || override === 'TBC')) {
+        return { cat: override, source: 'override', autoCat: auto.cat };
+      }
+      return { cat: auto.cat, source: auto.source, autoCat: auto.cat };
+    }
+
+    function reapplyAllCategories() {
+      state.matches.forEach(m => {
+        const res = resolveCategory(m.comp, m.vs, m.venue);
+        m.cat = res.cat;
+        m.catSource = res.source;
+        m.autoCat = res.autoCat;
+      });
+    }
+
+    function resolveClaim(m) {
+      if (Object.prototype.hasOwnProperty.call(state.claims, m.id)) return state.claims[m.id];
+      if (m.fixtureId && Object.prototype.hasOwnProperty.call(state.claims, 'fix_' + m.fixtureId)) {
+        return state.claims['fix_' + m.fixtureId];
+      }
+      return m.claimedBy ?? null;
+    }
+
+    function reapplyAllClaims() {
+      state.matches.forEach(m => {
+        m.claimedBy = resolveClaim(m);
+      });
+    }
 
     let PREM_STANDINGS_2627 = [
       { pos: 1, n: 'Manchester City', logo: 'https://crests.football-data.org/65.png', p: 3, w: 3, d: 0, l: 0, gd: 5, pts: 9 },
@@ -639,6 +1000,8 @@
 
     let currentView = 'grid';
     let countdownInterval = null;
+    let isRefreshing = false;
+    let toastTimer = null;
 
     function getMasterSchedule() {
       return [
@@ -682,7 +1045,7 @@
           h2h: [{ date: '21 Aug 2026', comp: 'Premier League', score: 'Arsenal 3-0 Coventry', result: 'Win' }]
         },
         {
-          id: 'pl_0_away', comp: 'Premier League', cat: 'B', vs: 'Aston Villa', venue: 'A', status: 'played', score: 'Aston Villa 0 - 1 Arsenal',
+          id: 'pl_0_away', comp: 'Premier League', cat: 'N/A', vs: 'Aston Villa', venue: 'A', status: 'played', score: 'Aston Villa 0 - 1 Arsenal',
           kickoffTimestamp: new Date('2026-08-31T20:00:00+01:00').getTime(),
           logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/uyNNelfnFvCEnsLrUL-j2Q_500x500.png', date: 'Mon 31 Aug 2026', time: '20:00 BST', claimedBy: null,
           fullStats: [
@@ -721,7 +1084,7 @@
           },
           h2h: [{ date: '31 Aug 2026', comp: 'Premier League', score: 'Aston Villa 0-1 Arsenal', result: 'Win' }]
         },
-        { 
+        {
           id: 'pl_1', comp: 'Premier League', cat: 'A', vs: 'Chelsea', venue: 'H', status: 'played', score: 'Arsenal 2 - 1 Chelsea',
           kickoffTimestamp: new Date('2026-09-06T16:30:00+01:00').getTime(),
           logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/fhBITrIlbQxhVB6IjxUO6Q_500x500.png', date: 'Sun 06 Sep 2026', time: '16:30 BST', claimedBy: null,
@@ -762,7 +1125,7 @@
           h2h: [{ date: '06 Sep 2026', comp: 'Premier League', score: 'Arsenal 2-1 Chelsea', result: 'Win' }]
         },
         {
-          id: 'ucl_1', comp: 'UEFA Champions League', cat: 'UCL', vs: 'SSC Napoli', venue: 'A', status: 'upcoming',
+          id: 'ucl_1', comp: 'UEFA Champions League', cat: 'N/A', vs: 'SSC Napoli', venue: 'A', status: 'upcoming',
           kickoffTimestamp: new Date('2026-09-09T20:00:00+01:00').getTime(),
           logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/ueX_32AIja-hLmJSHpUuFg_500x500.png', date: 'Wed 09 Sep 2026', time: '20:00 BST', claimedBy: null,
           arsFormation: '4-3-3',
@@ -772,17 +1135,17 @@
           h2h: [{ date: '18 Apr 2019', comp: 'Europa League', score: 'Napoli 0-1 Arsenal', result: 'Win' }]
         },
         {
-          id: 'pl_away_sun', comp: 'Premier League', cat: 'C', vs: 'Sunderland', venue: 'A', status: 'upcoming',
+          id: 'pl_away_sun', comp: 'Premier League', cat: 'N/A', vs: 'Sunderland', venue: 'A', status: 'upcoming',
           kickoffTimestamp: new Date('2026-09-12T20:00:00+01:00').getTime(),
           logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/CQFeTfHrtxqgr3VKWtTwfA_500x500.png', date: 'Sat 12 Sep 2026', time: '20:00 BST', claimedBy: null,
           arsFormation: '4-3-3',
           arsLineup: { fw: [{n:'Tzolis',num:17},{n:'Havertz',num:29},{n:'Saka',num:7}], dm: [{n:'Ødegaard',num:8},{n:'Rice',num:41},{n:'Zubimendi',num:36}], df: [{n:'Calafiori',num:33},{n:'Gabriel',num:6},{n:'Mosquera',num:3},{n:'Timber',num:12}], gk: [{n:'Raya',num:1}] },
           oppFormation: '4-3-3',
-          oppLineup: { fw: [{n:'Mundle',num:14},{n:'Mayenda',num:12},{n:'Roberts',num:10}], dm: [{n:'Bellingham',num:7},{n:'Neil',num:4},{n:'Rigg',num:11}], df: [{n:'Cirkin',num:3},{n:'O\'Nien',num:13},{n:'Mepham',num:5},{n:'Hume',num:2}], gk: [{n:'Patterson',num:1}] },
+          oppLineup: { fw: [{n:'Mundle',num:14},{n:'Mayenda',num:12},{n:'Roberts',num:10}], dm: [{n:'Bellingham',num:7},{n:'Neil',num:4},{n:'Rigg',num:11}], df: [{n:'Cirkin',num:3},{n:"O'Nien",num:13},{n:'Mepham',num:5},{n:'Hume',num:2}], gk: [{n:'Patterson',num:1}] },
           h2h: [{ date: '21 Dec 2021', comp: 'EFL Cup', score: 'Arsenal 5-1 Sunderland', result: 'Win' }]
         },
         {
-          id: 'efl_ipswich', comp: 'EFL Cup Round 3', cat: 'C', vs: 'Ipswich Town', venue: 'A', status: 'upcoming',
+          id: 'efl_ipswich', comp: 'EFL Cup Round 3', cat: 'N/A', vs: 'Ipswich Town', venue: 'A', status: 'upcoming',
           kickoffTimestamp: new Date('2026-09-15T20:00:00+01:00').getTime(),
           logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/56vquJBk5U16Dng7txLXCw_500x500.png', date: 'Tue 15 Sep 2026', time: '20:00 BST', claimedBy: null,
           arsFormation: '4-3-3',
@@ -791,8 +1154,8 @@
           oppLineup: { fw: [{n:'Delap',num:19}], am: [{n:'Szmodics',num:23},{n:'Chaplin',num:10},{n:'Hutchinson',num:20}], dm: [{n:'Morsy',num:5},{n:'Phillips',num:8}], df: [{n:'Davis',num:3},{n:'Greaves',num:24},{n:'Woolfenden',num:6},{n:'Tuanzebe',num:40}], gk: [{n:'Muric',num:1}] },
           h2h: [{ date: '27 Dec 2024', comp: 'Premier League', score: 'Arsenal 1-0 Ipswich', result: 'Win' }]
         },
-        { 
-          id: 'pl_3', comp: 'Premier League', cat: 'C', vs: 'Leeds United', venue: 'H', status: 'upcoming',
+        {
+          id: 'pl_3', comp: 'Premier League', cat: 'B', vs: 'Leeds United', venue: 'H', status: 'upcoming',
           kickoffTimestamp: new Date('2026-10-10T12:30:00+01:00').getTime(),
           logo: 'https://crests.football-data.org/341.png', date: 'Sat 10 Oct 2026', time: '12:30 BST', claimedBy: null,
           arsFormation: '4-3-3',
@@ -801,8 +1164,8 @@
           oppLineup: { fw: [{n:'Gnonto',num:29},{n:'Piroe',num:10},{n:'James',num:7}], dm: [{n:'Ampadu',num:4},{n:'Tanaka',num:22},{n:'Gruev',num:8}], df: [{n:'Firpo',num:3},{n:'Struijk',num:5},{n:'Rodon',num:6},{n:'Bogle',num:2}], gk: [{n:'Meslier',num:1}] },
           h2h: [{ date: '31 Jan 2026', comp: 'Premier League', score: 'Leeds 0-4 Arsenal', result: 'Win' }]
         },
-        { 
-          id: 'ucl_2', comp: 'UEFA Champions League', cat: 'UCL', vs: 'LOSC Lille', venue: 'H', status: 'upcoming',
+        {
+          id: 'ucl_2', comp: 'UEFA Champions League', cat: 'B', vs: 'LOSC Lille', venue: 'H', status: 'upcoming',
           kickoffTimestamp: new Date('2026-10-13T20:00:00+01:00').getTime(),
           logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/D2AQe8qoyPIP4K8MzLvwuA_500x500.png', date: 'Tue 13 Oct 2026', time: '20:00 BST', claimedBy: null,
           arsFormation: '4-3-3',
@@ -812,7 +1175,7 @@
           h2h: [{ date: '15 Aug 2026', comp: 'Club Friendly', score: 'Arsenal 3-1 Lille', result: 'Win' }]
         },
         {
-          id: 'ucl_3', comp: 'UEFA Champions League', cat: 'UCL', vs: 'FC Bayern Munich', venue: 'A', status: 'upcoming',
+          id: 'ucl_3', comp: 'UEFA Champions League', cat: 'N/A', vs: 'FC Bayern Munich', venue: 'A', status: 'upcoming',
           kickoffTimestamp: new Date('2026-10-21T20:00:00+01:00').getTime(),
           logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/-_cmntP5q_pHL7g5LfkRiw_500x500.png', date: 'Wed 21 Oct 2026', time: '20:00 BST', claimedBy: null,
           arsFormation: '4-3-3',
@@ -821,7 +1184,7 @@
           oppLineup: { fw: [{n:'Kane',num:9}], am: [{n:'Musiala',num:42},{n:'Müller',num:25},{n:'Olise',num:17}], dm: [{n:'Kimmich',num:6},{n:'Pavlovic',num:45}], df: [{n:'Davies',num:19},{n:'Kim',num:3},{n:'Upamecano',num:2},{n:'Boey',num:23}], gk: [{n:'Neuer',num:1}] },
           h2h: [{ date: '17 Apr 2024', comp: 'Champions League', score: 'Bayern 1-0 Arsenal', result: 'Loss' }]
         },
-        { 
+        {
           id: 'pl_4', comp: 'Premier League', cat: 'B', vs: 'Everton', venue: 'H', status: 'upcoming',
           kickoffTimestamp: new Date('2026-10-24T15:00:00+01:00').getTime(),
           logo: 'https://crests.football-data.org/62.png', date: 'Sat 24 Oct 2026', time: '15:00 BST', claimedBy: null,
@@ -832,7 +1195,7 @@
           h2h: [{ date: '19 May 2024', comp: 'Premier League', score: 'Arsenal 2-1 Everton', result: 'Win' }]
         },
         {
-          id: 'ucl_4', comp: 'UEFA Champions League', cat: 'UCL', vs: 'SK Slavia Prague', venue: 'A', status: 'upcoming',
+          id: 'ucl_4', comp: 'UEFA Champions League', cat: 'N/A', vs: 'SK Slavia Prague', venue: 'A', status: 'upcoming',
           kickoffTimestamp: new Date('2026-11-04T20:00:00Z').getTime(),
           logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/gfoznySB_HVFREKTmomtlg_500x500.png', date: 'Wed 04 Nov 2026', time: '20:00 GMT', claimedBy: null,
           arsFormation: '4-3-3',
@@ -841,7 +1204,7 @@
           oppLineup: { fw: [{n:'Chory',num:11},{n:'Provod',num:17},{n:'Schranz',num:26}], dm: [{n:'Diouf',num:12},{n:'Zafeiris',num:10},{n:'Oscar',num:19},{n:'Doudera',num:21}], df: [{n:'Zima',num:4},{n:'Ogbu',num:5},{n:'Holes',num:3}], gk: [{n:'Kinsky',num:1}] },
           h2h: [{ date: '15 Apr 2021', comp: 'Europa League', score: 'Slavia Prague 0-4 Arsenal', result: 'Win' }]
         },
-        { 
+        {
           id: 'pl_5', comp: 'Premier League', cat: 'C', vs: 'Hull City', venue: 'H', status: 'upcoming',
           kickoffTimestamp: new Date('2026-11-07T15:00:00Z').getTime(),
           logo: 'https://crests.football-data.org/322.png', date: 'Sat 07 Nov 2026', time: '15:00 GMT', claimedBy: null,
@@ -851,8 +1214,8 @@
           oppLineup: { fw: [{n:'Bedia',num:9}], am: [{n:'Belloumi',num:7},{n:'Omur',num:10},{n:'Kamara',num:11}], dm: [{n:'Slater',num:27},{n:'Zambrano',num:18}], df: [{n:'Giles',num:3},{n:'Jones',num:5},{n:'Hughes',num:6},{n:'Coyle',num:2}], gk: [{n:'Pandur',num:1}] },
           h2h: [{ date: '11 Feb 2017', comp: 'Premier League', score: 'Arsenal 2-0 Hull', result: 'Win' }]
         },
-        { 
-          id: 'ucl_5', comp: 'UEFA Champions League', cat: 'UCL', vs: 'Borussia Dortmund', venue: 'H', status: 'upcoming',
+        {
+          id: 'ucl_5', comp: 'UEFA Champions League', cat: 'B', vs: 'Borussia Dortmund', venue: 'H', status: 'upcoming',
           kickoffTimestamp: new Date('2026-11-24T20:00:00Z').getTime(),
           logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/FZnTSH2rbHFos4BnlWAItw_500x500.png', date: 'Tue 24 Nov 2026', time: '20:00 GMT', claimedBy: null,
           arsFormation: '4-3-3',
@@ -861,7 +1224,7 @@
           oppLineup: { fw: [{n:'Guirassy',num:9}], am: [{n:'Gittens',num:43},{n:'Brandt',num:10},{n:'Adeyemi',num:27}], dm: [{n:'Can',num:23},{n:'Gross',num:13}], df: [{n:'Bensebaini',num:5},{n:'Schlotterbeck',num:4},{n:'Anton',num:3},{n:'Ryerson',num:26}], gk: [{n:'Kobel',num:1}] },
           h2h: [{ date: '26 Nov 2014', comp: 'Champions League', score: 'Arsenal 2-0 Dortmund', result: 'Win' }]
         },
-        { 
+        {
           id: 'pl_6', comp: 'Premier League', cat: 'A', vs: 'Manchester City', venue: 'H', status: 'upcoming',
           kickoffTimestamp: new Date('2026-11-28T17:30:00Z').getTime(),
           logo: 'https://crests.football-data.org/65.png', date: 'Sat 28 Nov 2026', time: '17:30 GMT', claimedBy: null,
@@ -871,8 +1234,8 @@
           oppLineup: { fw: [{n:'Haaland',num:9}], am: [{n:'Grealish',num:10},{n:'Foden',num:47},{n:'De Bruyne',num:17},{n:'Savinho',num:26}], dm: [{n:'Rodri',num:16}], df: [{n:'Gvardiol',num:24},{n:'Dias',num:3},{n:'Akanji',num:25},{n:'Walker',num:2}], gk: [{n:'Ederson',num:31}] },
           h2h: [{ date: '16 Aug 2026', comp: 'Community Shield', score: 'Arsenal 3-0 Man City', result: 'Win' }]
         },
-        { 
-          id: 'ucl_6', comp: 'UEFA Champions League', cat: 'UCL', vs: 'Real Madrid', venue: 'H', status: 'upcoming',
+        {
+          id: 'ucl_6', comp: 'UEFA Champions League', cat: 'A', vs: 'Real Madrid', venue: 'H', status: 'upcoming',
           kickoffTimestamp: new Date('2026-12-09T20:00:00Z').getTime(),
           logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/Th4fAVAZeCJWRcKoLW7koA_500x500.png', date: 'Wed 09 Dec 2026', time: '20:00 GMT', claimedBy: null,
           arsFormation: '4-3-3',
@@ -881,9 +1244,8 @@
           oppLineup: { fw: [{n:'Vinícius Jr',num:7},{n:'Mbappé',num:9},{n:'Rodrygo',num:11}], dm: [{n:'Bellingham',num:5},{n:'Tchouaméni',num:14},{n:'Valverde',num:8}], df: [{n:'Mendy',num:23},{n:'Rüdiger',num:22},{n:'Militão',num:3},{n:'Carvajal',num:2}], gk: [{n:'Courtois',num:1}] },
           h2h: [{ date: '24 Jul 2019', comp: 'Int Champions Cup', score: 'Real Madrid 2-2 Arsenal', result: 'Draw' }]
         },
-        // 16. Bournemouth (Home PL)
-        { 
-          id: 'pl_7', comp: 'Premier League', cat: 'C', vs: 'Bournemouth', venue: 'H', status: 'upcoming',
+        {
+          id: 'pl_7', comp: 'Premier League', cat: 'B', vs: 'Bournemouth', venue: 'H', status: 'upcoming',
           kickoffTimestamp: new Date('2026-12-12T15:00:00Z').getTime(),
           logo: 'https://crests.football-data.org/1044.png', date: 'Sat 12 Dec 2026', time: '15:00 GMT', claimedBy: null,
           arsFormation: '4-3-3',
@@ -892,8 +1254,7 @@
           oppLineup: { fw: [{n:'Evanilson',num:9}], am: [{n:'Semenyo',num:24},{n:'Kluivert',num:19},{n:'Tavernier',num:16}], dm: [{n:'Cook',num:4},{n:'Christie',num:10}], df: [{n:'Kerkez',num:3},{n:'Senesi',num:5},{n:'Zabarnyi',num:27},{n:'Smith',num:15}], gk: [{n:'Kepa',num:13}] },
           h2h: [{ date: '04 May 2024', comp: 'Premier League', score: 'Arsenal 3-0 Bournemouth', result: 'Win' }]
         },
-        // 17. Manchester United (Home PL)
-        { 
+        {
           id: 'pl_8', comp: 'Premier League', cat: 'A', vs: 'Manchester United', venue: 'H', status: 'upcoming',
           kickoffTimestamp: new Date('2026-12-19T12:30:00Z').getTime(),
           logo: 'https://crests.football-data.org/66.png', date: 'Sat 19 Dec 2026', time: '12:30 GMT', claimedBy: null,
@@ -903,8 +1264,7 @@
           oppLineup: { fw: [{n:'Højlund',num:9}], am: [{n:'Rashford',num:10},{n:'Fernandes',num:8},{n:'Garnacho',num:17}], dm: [{n:'Mainoo',num:37},{n:'Ugarte',num:25}], df: [{n:'Shaw',num:23},{n:'Martínez',num:6},{n:'De Ligt',num:4},{n:'Dalot',num:20}], gk: [{n:'Onana',num:24}] },
           h2h: [{ date: '12 May 2024', comp: 'Premier League', score: 'Man Utd 0-1 Arsenal', result: 'Win' }]
         },
-        // 18. Ipswich Town (Home PL)
-        { 
+        {
           id: 'pl_9', comp: 'Premier League', cat: 'C', vs: 'Ipswich Town', venue: 'H', status: 'upcoming',
           kickoffTimestamp: new Date('2027-01-02T15:00:00Z').getTime(),
           logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/56vquJBk5U16Dng7txLXCw_500x500.png', date: 'Sat 02 Jan 2027', time: '15:00 GMT', claimedBy: null,
@@ -914,724 +1274,11 @@
           oppLineup: { fw: [{n:'Delap',num:19}], am: [{n:'Szmodics',num:23},{n:'Chaplin',num:10},{n:'Hutchinson',num:20}], dm: [{n:'Morsy',num:5},{n:'Phillips',num:8}], df: [{n:'Davis',num:3},{n:'Greaves',num:24},{n:'Woolfenden',num:6},{n:'Tuanzebe',num:40}], gk: [{n:'Muric',num:1}] },
           h2h: [{ date: '27 Dec 2024', comp: 'Premier League', score: 'Arsenal 1-0 Ipswich', result: 'Win' }]
         },
-        // 19. Brentford (Home PL)
-        { 
+        {
           id: 'pl_10', comp: 'Premier League', cat: 'B', vs: 'Brentford', venue: 'H', status: 'upcoming',
           kickoffTimestamp: new Date('2027-01-06T20:00:00Z').getTime(),
           logo: 'https://crests.football-data.org/402.png', date: 'Wed 06 Jan 2027', time: '20:00 GMT', claimedBy: null,
           arsFormation: '4-3-3',
           arsLineup: { fw: [{n:'Tzolis',num:17},{n:'Havertz',num:29},{n:'Saka',num:7}], dm: [{n:'Ødegaard',num:8},{n:'Rice',num:41},{n:'Zubimendi',num:36}], df: [{n:'Calafiori',num:33},{n:'Gabriel',num:6},{n:'Mosquera',num:3},{n:'Timber',num:12}], gk: [{n:'Raya',num:1}] },
           oppFormation: '4-3-3',
-          oppLineup: { fw: [{n:'Schade',num:7},{n:'Wissa',num:11},{n:'Mbeumo',num:19}], dm: [{n:'Damsgaard',num:24},{n:'Nørgaard',num:6},{n:'Janelt',num:27}], df: [{n:'Lewis-Potter',num:23},{n:'Pinnock',num:5},{n:'Collins',num:22},{n:'Roerslev',num:30}], gk: [{n:'Flekken',num:1}] },
-          h2h: [{ date: '09 Mar 2024', comp: 'Premier League', score: 'Arsenal 2-1 Brentford', result: 'Win' }]
-        },
-        // 20. Real Betis (Away UCL)
-        {
-          id: 'ucl_7', comp: 'UEFA Champions League', cat: 'UCL', vs: 'Real Betis', venue: 'A', status: 'upcoming',
-          kickoffTimestamp: new Date('2027-01-20T20:00:00Z').getTime(),
-          logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/XDClkrMKtkm3UTP2YKN6oQ_500x500.png', date: 'Wed 20 Jan 2027', time: '20:00 GMT', claimedBy: null,
-          arsFormation: '4-3-3',
-          arsLineup: { fw: [{n:'Tzolis',num:17},{n:'Havertz',num:29},{n:'Saka',num:7}], dm: [{n:'Ødegaard',num:8},{n:'Rice',num:41},{n:'Zubimendi',num:36}], df: [{n:'Calafiori',num:33},{n:'Gabriel',num:6},{n:'Mosquera',num:3},{n:'Timber',num:12}], gk: [{n:'Raya',num:1}] },
-          oppFormation: '4-2-3-1',
-          oppLineup: { fw: [{n:'Roque',num:8}], am: [{n:'Ezzalzouli',num:10},{n:'Lo Celso',num:20},{n:'Fornals',num:18}], dm: [{n:'Cardoso',num:4},{n:'Altimira',num:16}], df: [{n:'Perraud',num:15},{n:'Natan',num:3},{n:'Llorente',num:12},{n:'Bellerín',num:2}], gk: [{n:'Silva',num:1}] },
-          h2h: [{ date: '01 Jan 2027', comp: 'UEFA Champions League', score: 'First Meeting', result: 'Draw' }]
-        },
-        // 21. Newcastle United (Home PL)
-        { 
-          id: 'pl_11', comp: 'Premier League', cat: 'B', vs: 'Newcastle United', venue: 'H', status: 'upcoming',
-          kickoffTimestamp: new Date('2027-01-23T15:00:00Z').getTime(),
-          logo: 'https://crests.football-data.org/67.png', date: 'Sat 23 Jan 2027', time: '15:00 GMT', claimedBy: null,
-          arsFormation: '4-3-3',
-          arsLineup: { fw: [{n:'Tzolis',num:17},{n:'Havertz',num:29},{n:'Saka',num:7}], dm: [{n:'Ødegaard',num:8},{n:'Rice',num:41},{n:'Zubimendi',num:36}], df: [{n:'Calafiori',num:33},{n:'Gabriel',num:6},{n:'Mosquera',num:3},{n:'Timber',num:12}], gk: [{n:'Raya',num:1}] },
-          oppFormation: '4-3-3',
-          oppLineup: { fw: [{n:'Gordon',num:10},{n:'Isak',num:14},{n:'Murphy',num:23}], dm: [{n:'Joelinton',num:7},{n:'Guimarães',num:39},{n:'Tonali',num:8}], df: [{n:'Hall',num:20},{n:'Burn',num:33},{n:'Schär',num:5},{n:'Livramento',num:21}], gk: [{n:'Pope',num:22}] },
-          h2h: [{ date: '24 Feb 2024', comp: 'Premier League', score: 'Arsenal 4-1 Newcastle', result: 'Win' }]
-        },
-        // 22. Sabah FK (Home UCL)
-        { 
-          id: 'ucl_8', comp: 'UEFA Champions League', cat: 'UCL', vs: 'Sabah FK', venue: 'H', status: 'upcoming',
-          kickoffTimestamp: new Date('2027-01-27T20:00:00Z').getTime(),
-          logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/4us2nCgl6kgZc0t3hpW75Q_500x500.png', date: 'Wed 27 Jan 2027', time: '20:00 GMT', claimedBy: null,
-          arsFormation: '4-3-3',
-          arsLineup: { fw: [{n:'Tzolis',num:17},{n:'Havertz',num:29},{n:'Sterling',num:30}], dm: [{n:'Nwaneri',num:53},{n:'Rice',num:41},{n:'Merino',num:23}], df: [{n:'Calafiori',num:33},{n:'Gabriel',num:6},{n:'Mosquera',num:3},{n:'White',num:4}], gk: [{n:'Raya',num:1}] },
-          oppFormation: '4-3-3',
-          oppLineup: { fw: [{n:'Mickels',num:11},{n:'Apeh',num:9},{n:'Sekidika',num:7}], dm: [{n:'Chakla',num:6},{n:'Lepinjica',num:8},{n:'Nuriyev',num:10}], df: [{n:'Seydiyev',num:3},{n:'Stankovic',num:4},{n:'Irazabal',num:5},{n:'Aliyev',num:2}], gk: [{n:'Imanov',num:1}] },
-          h2h: [{ date: '01 Jan 2027', comp: 'UEFA Champions League', score: 'First Meeting', result: 'Draw' }]
-        },
-        // 23. Liverpool (Home PL)
-        { 
-          id: 'pl_12', comp: 'Premier League', cat: 'A', vs: 'Liverpool', venue: 'H', status: 'upcoming',
-          kickoffTimestamp: new Date('2027-02-06T16:30:00Z').getTime(),
-          logo: 'https://crests.football-data.org/64.png', date: 'Sat 06 Feb 2027', time: '16:30 GMT', claimedBy: null,
-          arsFormation: '4-3-3',
-          arsLineup: { fw: [{n:'Tzolis',num:17},{n:'Havertz',num:29},{n:'Saka',num:7}], dm: [{n:'Ødegaard',num:8},{n:'Rice',num:41},{n:'Zubimendi',num:36}], df: [{n:'Calafiori',num:33},{n:'Gabriel',num:6},{n:'Mosquera',num:3},{n:'Timber',num:12}], gk: [{n:'Raya',num:1}] },
-          oppFormation: '4-2-3-1',
-          oppLineup: { fw: [{n:'Núñez',num:9}], am: [{n:'Díaz',num:7},{n:'Szoboszlai',num:8},{n:'Salah',num:11}], dm: [{n:'Mac Allister',num:10},{n:'Gravenberch',num:38}], df: [{n:'Robertson',num:26},{n:'Van Dijk',num:4},{n:'Konaté',num:5},{n:'Alexander-Arnold',num:66}], gk: [{n:'Alisson',num:1}] },
-          h2h: [{ date: '04 Feb 2024', comp: 'Premier League', score: 'Arsenal 3-1 Liverpool', result: 'Win' }]
-        },
-        // 24. Fulham (Home PL)
-        { 
-          id: 'pl_13', comp: 'Premier League', cat: 'B', vs: 'Fulham', venue: 'H', status: 'upcoming',
-          kickoffTimestamp: new Date('2027-02-20T15:00:00Z').getTime(),
-          logo: 'https://crests.football-data.org/63.png', date: 'Sat 20 Feb 2027', time: '15:00 GMT', claimedBy: null,
-          arsFormation: '4-3-3',
-          arsLineup: { fw: [{n:'Tzolis',num:17},{n:'Havertz',num:29},{n:'Saka',num:7}], dm: [{n:'Ødegaard',num:8},{n:'Rice',num:41},{n:'Zubimendi',num:36}], df: [{n:'Calafiori',num:33},{n:'Gabriel',num:6},{n:'Mosquera',num:3},{n:'White',num:4}], gk: [{n:'Raya',num:1}] },
-          oppFormation: '4-2-3-1',
-          oppLineup: { fw: [{n:'Jiménez',num:7}], am: [{n:'Iwobi',num:17},{n:'Smith Rowe',num:32},{n:'Traoré',num:11}], dm: [{n:'Lukic',num:20},{n:'Berge',num:16}], df: [{n:'Robinson',num:33},{n:'Bassey',num:3},{n:'Andersen',num:5},{n:'Castagne',num:21}], gk: [{n:'Leno',num:1}] },
-          h2h: [{ date: '31 Dec 2023', comp: 'Premier League', score: 'Fulham 2-1 Arsenal', result: 'Loss' }]
-        },
-        // 25. Crystal Palace (Home PL)
-        { 
-          id: 'pl_14', comp: 'Premier League', cat: 'B', vs: 'Crystal Palace', venue: 'H', status: 'upcoming',
-          kickoffTimestamp: new Date('2027-03-03T20:00:00Z').getTime(),
-          logo: 'https://crests.football-data.org/354.png', date: 'Wed 03 Mar 2027', time: '20:00 GMT', claimedBy: null,
-          arsFormation: '4-3-3',
-          arsLineup: { fw: [{n:'Tzolis',num:17},{n:'Havertz',num:29},{n:'Saka',num:7}], dm: [{n:'Ødegaard',num:8},{n:'Rice',num:41},{n:'Zubimendi',num:36}], df: [{n:'Calafiori',num:33},{n:'Gabriel',num:6},{n:'Mosquera',num:3},{n:'White',num:4}], gk: [{n:'Raya',num:1}] },
-          oppFormation: '3-4-2-1',
-          oppLineup: { fw: [{n:'Mateta',num:14}], am: [{n:'Eze',num:10},{n:'Nketiah',num:9}], dm: [{n:'Mitchell',num:3},{n:'Wharton',num:20},{n:'Doucouré',num:28},{n:'Muñoz',num:12}], df: [{n:'Guéhi',num:6},{n:'Riad',num:4},{n:'Richards',num:26}], gk: [{n:'Henderson',num:1}] },
-          h2h: [{ date: '20 Jan 2024', comp: 'Premier League', score: 'Arsenal 5-0 Crystal Palace', result: 'Win' }]
-        },
-        // 26. Sunderland (Home PL)
-        { 
-          id: 'pl_15', comp: 'Premier League', cat: 'C', vs: 'Sunderland', venue: 'H', status: 'upcoming',
-          kickoffTimestamp: new Date('2027-03-20T15:00:00Z').getTime(),
-          logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/CQFeTfHrtxqgr3VKWtTwfA_500x500.png', date: 'Sat 20 Mar 2027', time: '15:00 GMT', claimedBy: null,
-          arsFormation: '4-3-3',
-          arsLineup: { fw: [{n:'Tzolis',num:17},{n:'Havertz',num:29},{n:'Saka',num:7}], dm: [{n:'Ødegaard',num:8},{n:'Rice',num:41},{n:'Zubimendi',num:36}], df: [{n:'Calafiori',num:33},{n:'Gabriel',num:6},{n:'Mosquera',num:3},{n:'Timber',num:12}], gk: [{n:'Raya',num:1}] },
-          oppFormation: '4-3-3',
-          oppLineup: { fw: [{n:'Mundle',num:14},{n:'Mayenda',num:12},{n:'Roberts',num:10}], dm: [{n:'Bellingham',num:7},{n:'Neil',num:4},{n:'Rigg',num:11}], df: [{n:'Cirkin',num:3},{n:'O\'Nien',num:13},{n:'Mepham',num:5},{n:'Hume',num:2}], gk: [{n:'Patterson',num:1}] },
-          h2h: [{ date: '21 Dec 2021', comp: 'EFL Cup', score: 'Arsenal 5-1 Sunderland', result: 'Win' }]
-        },
-        // 27. Aston Villa (Home PL)
-        { 
-          id: 'pl_16', comp: 'Premier League', cat: 'B', vs: 'Aston Villa', venue: 'H', status: 'upcoming',
-          kickoffTimestamp: new Date('2027-04-17T15:00:00+01:00').getTime(),
-          logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/uyNNelfnFvCEnsLrUL-j2Q_500x500.png', date: 'Sat 17 Apr 2027', time: '15:00 BST', claimedBy: null,
-          arsFormation: '4-3-3',
-          arsLineup: { fw: [{n:'Tzolis',num:17},{n:'Havertz',num:29},{n:'Saka',num:7}], dm: [{n:'Ødegaard',num:8},{n:'Rice',num:41},{n:'Zubimendi',num:36}], df: [{n:'Calafiori',num:33},{n:'Gabriel',num:6},{n:'Mosquera',num:3},{n:'White',num:4}], gk: [{n:'Raya',num:1}] },
-          oppFormation: '4-2-3-1',
-          oppLineup: { fw: [{n:'Watkins',num:11}], am: [{n:'Ramsey',num:41},{n:'Rogers',num:27},{n:'Bailey',num:31}], dm: [{n:'Tielemans',num:8},{n:'Onana',num:24}], df: [{n:'Digne',num:12},{n:'Pau Torres',num:14},{n:'Konsa',num:4},{n:'Cash',num:2}], gk: [{n:'Martínez',num:23}] },
-          h2h: [{ date: '24 Aug 2024', comp: 'Premier League', score: 'Aston Villa 0-2 Arsenal', result: 'Win' }]
-        },
-        // 28. Tottenham Hotspur (Home PL)
-        { 
-          id: 'pl_17', comp: 'Premier League', cat: 'A', vs: 'Tottenham Hotspur', venue: 'H', status: 'upcoming',
-          kickoffTimestamp: new Date('2027-05-01T12:30:00+01:00').getTime(),
-          logo: 'https://crests.football-data.org/73.png', date: 'Sat 01 May 2027', time: '12:30 BST', claimedBy: null,
-          arsFormation: '4-3-3',
-          arsLineup: { fw: [{n:'Tzolis',num:17},{n:'Havertz',num:29},{n:'Saka',num:7}], dm: [{n:'Ødegaard',num:8},{n:'Rice',num:41},{n:'Zubimendi',num:36}], df: [{n:'Calafiori',num:33},{n:'Gabriel',num:6},{n:'Mosquera',num:3},{n:'Timber',num:12}], gk: [{n:'Raya',num:1}] },
-          oppFormation: '4-3-3',
-          oppLineup: { fw: [{n:'Son',num:7},{n:'Solanke',num:19},{n:'Johnson',num:22}], dm: [{n:'Maddison',num:10},{n:'Bentancur',num:30},{n:'Kulusevski',num:21}], df: [{n:'Udogie',num:13},{n:'Van de Ven',num:37},{n:'Romero',num:17},{n:'Porro',num:23}], gk: [{n:'Vicario',num:1}] },
-          h2h: [{ date: '28 Apr 2024', comp: 'Premier League', score: 'Spurs 2-3 Arsenal', result: 'Win' }]
-        },
-        // 29. Nottingham Forest (Home PL)
-        { 
-          id: 'pl_18', comp: 'Premier League', cat: 'C', vs: 'Nottingham Forest', venue: 'H', status: 'upcoming',
-          kickoffTimestamp: new Date('2027-05-15T15:00:00+01:00').getTime(),
-          logo: 'https://crests.football-data.org/351.png', date: 'Sat 15 May 2027', time: '15:00 BST', claimedBy: null,
-          arsFormation: '4-3-3',
-          arsLineup: { fw: [{n:'Tzolis',num:17},{n:'Havertz',num:29},{n:'Saka',num:7}], dm: [{n:'Ødegaard',num:8},{n:'Rice',num:41},{n:'Zubimendi',num:36}], df: [{n:'Calafiori',num:33},{n:'Gabriel',num:6},{n:'Mosquera',num:3},{n:'White',num:4}], gk: [{n:'Raya',num:1}] },
-          oppFormation: '4-2-3-1',
-          oppLineup: { fw: [{n:'Wood',num:11}], am: [{n:'Hudson-Odoi',num:14},{n:'Gibbs-White',num:10},{n:'Elanga',num:21}], dm: [{n:'Anderson',num:8},{n:'Ward-Prowse',num:18}], df: [{n:'Moreno',num:15},{n:'Murillo',num:5},{n:'Milenkovic',num:31},{n:'Aina',num:34}], gk: [{n:'Sels',num:26}] },
-          h2h: [{ date: '30 Jan 2024', comp: 'Premier League', score: 'Nottm Forest 1-2 Arsenal', result: 'Win' }]
-        },
-        // 30. Brighton & Hove Albion (Home PL)
-        { 
-          id: 'pl_19', comp: 'Premier League', cat: 'B', vs: 'Brighton & Hove Albion', venue: 'H', status: 'upcoming',
-          kickoffTimestamp: new Date('2027-05-30T16:00:00+01:00').getTime(),
-          logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/EKIe0e-ZIphOcfQAwsuEEQ_500x500.png', date: 'Sun 30 May 2027', time: '16:00 BST', claimedBy: null,
-          arsFormation: '4-3-3',
-          arsLineup: { fw: [{n:'Tzolis',num:17},{n:'Havertz',num:29},{n:'Saka',num:7}], dm: [{n:'Ødegaard',num:8},{n:'Rice',num:41},{n:'Zubimendi',num:36}], df: [{n:'Calafiori',num:33},{n:'Gabriel',num:6},{n:'Mosquera',num:3},{n:'Timber',num:12}], gk: [{n:'Raya',num:1}] },
-          oppFormation: '4-2-3-1',
-          oppLineup: { fw: [{n:'Ferguson',num:28}], am: [{n:'Mitoma',num:22},{n:'Rutter',num:14},{n:'Minteh',num:11}], dm: [{n:'Baleba',num:20},{n:'Ayari',num:26}], df: [{n:'Estupiñán',num:30},{n:'Dunk',num:5},{n:'Van Hecke',num:29},{n:'Veltman',num:34}], gk: [{n:'Verbruggen',num:1}] },
-          h2h: [{ date: '06 Apr 2024', comp: 'Premier League', score: 'Brighton 0-3 Arsenal', result: 'Win' }]
-        }
-      ];
-    }
-
-    let state = {
-      theme: 'light',
-      members: [
-        { id: 'm1', name: 'Alex', color: COLORS[0] },
-        { id: 'm2', name: 'Ben', color: COLORS[1] }
-      ],
-      claims: {},
-      matches: getMasterSchedule()
-    };
-
-    function calculateCategory(oppName, leagueName) {
-      if (leagueName && leagueName.includes('Champions')) return 'UCL';
-      const big6 = ['Chelsea', 'Liverpool', 'Manchester City', 'Manchester United', 'Tottenham'];
-      const tierB = ['Aston Villa', 'Newcastle', 'Brighton', 'Brentford', 'Fulham', 'Crystal Palace', 'Everton'];
-      if (big6.some(t => oppName.includes(t))) return 'A';
-      if (tierB.some(t => oppName.includes(t))) return 'B';
-      return 'C';
-    }
-
-    async function fetchLiveStandings() {
-      try {
-        const res = await fetch(`https://v3.football.api-sports.io/standings?league=39&season=${CURRENT_SEASON}`, {
-          headers: { 'x-apisports-key': API_FOOTBALL_KEY }
-        });
-        const data = await res.json();
-        if (data.response && data.response[0]?.league?.standings?.[0]) {
-          PREM_STANDINGS_2627 = data.response[0].league.standings[0].map(s => ({
-            pos: s.rank,
-            n: s.team.name,
-            logo: s.team.logo,
-            p: s.all.played,
-            w: s.all.win,
-            d: s.all.draw,
-            l: s.all.lose,
-            gd: s.goalsDiff,
-            pts: s.points
-          }));
-          renderMiniTable();
-        }
-      } catch (e) {
-        console.warn("Using default standings:", e);
-      }
-    }
-
-    async function fetchLiveScheduleData(showToast = false) {
-      try {
-        const res = await fetch(`https://v3.football.api-sports.io/fixtures?team=${ARSENAL_TEAM_ID}&season=${CURRENT_SEASON}`, {
-          headers: { 'x-apisports-key': API_FOOTBALL_KEY }
-        });
-        const json = await res.json();
-
-        if (json.response && json.response.length > 0) {
-          const apiMatches = json.response.map(item => {
-            const isHome = item.teams.home.id === ARSENAL_TEAM_ID;
-            const opp = isHome ? item.teams.away : item.teams.home;
-            const isPlayed = ['FT', 'AET', 'PEN'].includes(item.fixture.status.short);
-            const isLive = ['1H', '2H', 'HT', 'ET'].includes(item.fixture.status.short);
-            const dateObj = new Date(item.fixture.date);
-
-            const existing = state.matches.find(m => m.vs.toLowerCase() === opp.name.toLowerCase() || m.id === 'fix_' + item.fixture.id);
-
-            return {
-              id: 'fix_' + item.fixture.id,
-              fixtureId: item.fixture.id,
-              comp: item.league.name,
-              cat: calculateCategory(opp.name, item.league.name),
-              vs: opp.name,
-              venue: isHome ? 'H' : 'A',
-              status: isPlayed ? 'played' : (isLive ? 'live' : 'upcoming'),
-              score: (isPlayed || isLive) ? `${item.teams.home.name} ${item.goals.home} - ${item.goals.away} ${item.teams.away.name}` : null,
-              kickoffTimestamp: dateObj.getTime(),
-              logo: opp.logo || (existing ? existing.logo : ''),
-              date: dateObj.toLocaleDateString('en-GB', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' }),
-              time: dateObj.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + ' BST',
-              claimedBy: state.claims['fix_' + item.fixture.id] || (existing ? existing.claimedBy : null),
-              fullStats: existing ? existing.fullStats : null,
-              allRatings: existing ? existing.allRatings : null,
-              arsFormation: existing ? existing.arsFormation : '4-3-3',
-              arsLineup: existing ? existing.arsLineup : null,
-              oppFormation: existing ? existing.oppFormation : '4-2-3-1',
-              oppLineup: existing ? existing.oppLineup : null,
-              h2h: existing ? existing.h2h : []
-            };
-          });
-
-          if (apiMatches.length > 0) {
-            state.matches = apiMatches.sort((a,b) => a.kickoffTimestamp - b.kickoffTimestamp);
-          }
-        }
-      } catch (e) {
-        console.warn("Using full default schedule:", e);
-      }
-
-      renderAll();
-      initCountdown();
-      if (showToast) alert("✅ Live Schedule & Standings Loaded.");
-    }
-
-    // ⚡ UNIVERSAL LINEUP RENDERER (Supports 4-3-3, 4-2-3-1, 3-4-2-1, 3-5-2 without dropping players)
-    function renderFormation(lineupObj, outfieldColor, gkColor) {
-      if (!lineupObj) return '<div style="color:#fff; text-align:center; padding:20px;">Lineup pending</div>';
-      
-      let html = '';
-      if (lineupObj.fw && lineupObj.fw.length) {
-        html += `<div class="pitch-row">${lineupObj.fw.map(p=>`<div class="player-node"><div class="player-dot" style="background:${outfieldColor};">${p.num}</div><span class="player-name">${p.n}</span></div>`).join('')}</div>`;
-      }
-      if (lineupObj.am && lineupObj.am.length) {
-        html += `<div class="pitch-row">${lineupObj.am.map(p=>`<div class="player-node"><div class="player-dot" style="background:${outfieldColor};">${p.num}</div><span class="player-name">${p.n}</span></div>`).join('')}</div>`;
-      }
-      if (lineupObj.dm && lineupObj.dm.length) {
-        html += `<div class="pitch-row">${lineupObj.dm.map(p=>`<div class="player-node"><div class="player-dot" style="background:${outfieldColor};">${p.num}</div><span class="player-name">${p.n}</span></div>`).join('')}</div>`;
-      }
-      if (lineupObj.df && lineupObj.df.length) {
-        html += `<div class="pitch-row">${lineupObj.df.map(p=>`<div class="player-node"><div class="player-dot" style="background:${outfieldColor};">${p.num}</div><span class="player-name">${p.n}</span></div>`).join('')}</div>`;
-      }
-      if (lineupObj.gk && lineupObj.gk.length) {
-        html += `<div class="pitch-row">${lineupObj.gk.map(p=>`<div class="player-node"><div class="player-dot" style="background:${gkColor};">${p.num}</div><span class="player-name">${p.n}</span></div>`).join('')}</div>`;
-      }
-      return html;
-    }
-
-    function openMatchDetails(matchId) {
-      const m = state.matches.find(x => x.id === matchId);
-      if (!m) return;
-
-      document.getElementById('modalCrest').src = m.logo || '';
-      document.getElementById('modalVs').textContent = `Arsenal vs ${m.vs} (${m.venue === 'H' ? 'Home' : 'Away'})`;
-      document.getElementById('modalMeta').textContent = `${m.comp} • ${m.date} • ${m.time}`;
-
-      const assigned = state.members.find(x => x.id === m.claimedBy);
-      const slot = document.getElementById('modalWaBtnSlot');
-      slot.innerHTML = assigned ? `<button class="btn-pass-wa" onclick="window.shareMatchWhatsApp('${m.id}', event)">💬 Share Pass</button>` : '';
-
-      const postMatchSec = document.getElementById('modalPostMatchSection');
-      const pitchContainer = document.getElementById('modalPitchContainer');
-      pitchContainer.style.display = 'grid';
-
-      if (m.status === 'played' && m.fullStats) {
-        postMatchSec.style.display = 'flex';
-        document.getElementById('postMatchScore').textContent = `Final: ${m.score || ''}`;
-        
-        document.getElementById('postMatchStatsTable').innerHTML = m.fullStats.map(s => `
-          <tr>
-            <td class="val-afc">${s.afc}</td>
-            <td class="center-lbl">${s.label}</td>
-            <td class="val-opp">${s.opp}</td>
-          </tr>
-        `).join('');
-
-        document.getElementById('postMatchRatingsWrap').innerHTML = (m.allRatings || []).map(r => `
-          <div style="background:var(--card-bg); border:1px solid var(--card-border); padding:4px 8px; border-radius:6px; font-size:0.75rem; display:flex; align-items:center; gap:6px;">
-            <span style="font-weight:600;">${r.n}</span> <span class="rating-badge ${parseFloat(r.r)>=8.0?'rating-high':'rating-med'}">${r.r}</span>
-          </div>
-        `).join('');
-      } else {
-        postMatchSec.style.display = 'none';
-      }
-
-      document.getElementById('modalArsenalFormationHeader').textContent = `🔴 Arsenal (${m.arsFormation || '4-3-3'})`;
-      document.getElementById('modalOpponentHeader').textContent = `🔵 ${m.vs} (${m.oppFormation || '4-2-3-1'})`;
-
-      document.getElementById('modalArsenalLineup').innerHTML = renderFormation(m.arsLineup, '#db0007', '#023474');
-      document.getElementById('modalOpponentLineup').innerHTML = renderFormation(m.oppLineup, '#2563eb', '#059669');
-
-      document.getElementById('modalH2H').innerHTML = (m.h2h || []).map(h => `
-        <tr><td>${h.date}</td><td>${h.comp}</td><td><strong>${h.score}</strong></td><td><span style="color:${h.result==='Win'?'#22c55e':(h.result==='Draw'?'#eab308':'#ef4444')}; font-weight:700;">${h.result}</span></td></tr>
-      `).join('');
-
-      document.getElementById('matchModal').classList.add('open');
-    }
-
-    onSnapshot(docRef, (docSnap) => {
-      if (docSnap.exists()) {
-        const cloudData = docSnap.data();
-        state.members = cloudData.members || state.members;
-        state.claims = cloudData.claims || {};
-        
-        state.matches.forEach(m => {
-          m.claimedBy = state.claims[m.id] || m.claimedBy;
-        });
-      } else {
-        saveState();
-      }
-      renderAll();
-    });
-
-    function saveState() {
-      setDoc(docRef, {
-        members: state.members,
-        claims: state.claims
-      }, { merge: true });
-    }
-
-    function toggleTicket(matchId, memberId, event) {
-      if (event) event.stopPropagation();
-      state.claims[matchId] = (state.claims[matchId] === memberId) ? null : memberId;
-      state.matches.forEach(m => {
-        if (m.id === matchId) m.claimedBy = state.claims[matchId];
-      });
-      saveState();
-      renderAll();
-    }
-
-    function addMember(e) {
-      e.preventDefault();
-      const input = document.getElementById('newMemberName');
-      const name = input.value.trim();
-      if (!name) return;
-      state.members.push({ id: 'm_' + Date.now(), name, color: COLORS[state.members.length % COLORS.length] });
-      input.value = '';
-      saveState();
-      renderMembers();
-    }
-
-    function removeMember(id) {
-      state.members = state.members.filter(m => m.id !== id);
-      Object.keys(state.claims).forEach(k => {
-        if (state.claims[k] === id) delete state.claims[k];
-      });
-      saveState();
-      renderAll();
-    }
-
-    function toggleTheme() {
-      state.theme = state.theme === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', state.theme);
-    }
-
-    function switchMainTab(tab) {
-      document.getElementById('tabFixtures').classList.toggle('active', tab === 'fixtures');
-      document.getElementById('tabStats').classList.toggle('active', tab === 'stats');
-      document.getElementById('viewFixtures').style.display = tab === 'fixtures' ? 'flex' : 'none';
-      document.getElementById('viewStats').style.display = tab === 'stats' ? 'flex' : 'none';
-      if (tab === 'stats') renderStatsPage();
-    }
-
-    function setView(view) {
-      currentView = view;
-      document.getElementById('viewGridBtn').classList.toggle('active', view === 'grid');
-      document.getElementById('viewListBtn').classList.toggle('active', view === 'list');
-      renderMatches();
-    }
-
-    function shareMatchWhatsApp(matchId, event) {
-      if (event) event.stopPropagation();
-      const m = state.matches.find(x => x.id === matchId);
-      if (!m) return;
-
-      const member = state.members.find(x => x.id === m.claimedBy);
-      const attendeeName = member ? member.name : "Unassigned";
-
-      const text = 
-`🎟️ *ARSENAL MATCHDAY TICKET PASS (2026/27)*
-─────────────────────────
-⚽ *Arsenal vs ${m.vs}*
-📍 *Venue:* ${m.venue === 'H' ? 'Emirates Stadium (HOME)' : 'Away'}
-👤 *Pass Holder:* ${attendeeName}
-📅 *Date & Kickoff:* ${m.date} (${m.time})
-🏷️ *Match Tier:* Category ${m.cat}
-🏆 *Competition:* ${m.comp}
-─────────────────────────
-See you there! 🔴⚪`;
-
-      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
-    }
-
-    function copyFullSeasonWhatsApp() {
-      let text = "🔴 *Arsenal 2026/27 Match Allocations* ⚪\n\n";
-      state.matches.forEach(m => {
-        const member = state.members.find(x => x.id === m.claimedBy);
-        const name = member ? member.name : "Unassigned";
-        text += `• *${m.date}* | vs ${m.vs} [${m.venue === 'H'?'HOME':'AWAY'} - ${m.cat}] ➔ *${name}*\n`;
-      });
-      navigator.clipboard.writeText(text).then(() => { alert("Copied summary to clipboard!"); });
-    }
-
-    function initCountdown() {
-      if (countdownInterval) clearInterval(countdownInterval);
-
-      function updateTimer() {
-        const now = new Date().getTime();
-        const nextFixture = state.matches.find(m => m.status === 'upcoming' && m.kickoffTimestamp > now) || state.matches[3];
-        
-        if (nextFixture) {
-          document.getElementById('nextMatchOpponent').textContent = `vs ${nextFixture.vs} (${nextFixture.venue === 'H' ? 'H' : 'A'})`;
-          document.getElementById('nextMatchDateTime').textContent = `${nextFixture.date} • ${nextFixture.time}`;
-          const catTag = document.getElementById('nextMatchCategory');
-          catTag.className = `cat-tag cat-${nextFixture.cat}`;
-          catTag.textContent = `${nextFixture.cat}`;
-
-          const assigned = state.members.find(x => x.id === nextFixture.claimedBy);
-          const badge = document.getElementById('nextMatchAttendeeBadge');
-          if (assigned) {
-            badge.style.color = assigned.color;
-            badge.style.borderColor = assigned.color;
-            badge.textContent = `Pass: ✓ ${assigned.name}`;
-          } else {
-            badge.style.color = 'var(--text-sub)';
-            badge.style.borderColor = 'var(--card-border)';
-            badge.textContent = 'Pass: Unassigned';
-          }
-
-          const diff = Math.max(0, nextFixture.kickoffTimestamp - now);
-          const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-          const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-          const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-          const secs = Math.floor((diff % (1000 * 60)) / 1000);
-
-          document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
-          document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
-          document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
-          document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
-        }
-      }
-
-      updateTimer();
-      countdownInterval = setInterval(updateTimer, 1000);
-    }
-
-    function renderMiniTable() {
-      const top4 = PREM_STANDINGS_2627.slice(0, 4);
-      const tbody = document.getElementById('miniTableBody');
-      tbody.innerHTML = top4.map(row => `
-        <tr class="${row.n === 'Arsenal' ? 'highlight' : ''}">
-          <td><strong>${row.pos}</strong></td>
-          <td><img src="${row.logo}" class="mini-crest" /> ${row.n}</td>
-          <td>${row.p}</td>
-          <td><strong>${row.pts}</strong></td>
-        </tr>
-      `).join('');
-    }
-
-    function openFullTableModal() {
-      const tbody = document.getElementById('fullTableModalBody');
-      tbody.innerHTML = PREM_STANDINGS_2627.map(row => `
-        <tr style="${row.n === 'Arsenal' ? 'background:rgba(219,0,7,0.15); font-weight:bold;' : ''}">
-          <td><strong>${row.pos}</strong></td>
-          <td><img src="${row.logo}" style="width:16px; height:16px; vertical-align:middle; margin-right:6px;" /> ${row.n}</td>
-          <td>${row.p}</td>
-          <td>${row.w}</td>
-          <td>${row.d}</td>
-          <td>${row.l}</td>
-          <td>${row.gd > 0 ? '+'+row.gd : row.gd}</td>
-          <td><strong>${row.pts}</strong></td>
-        </tr>
-      `).join('');
-      document.getElementById('fullTableModal').classList.add('open');
-    }
-    function closeFullTableModal() { document.getElementById('fullTableModal').classList.remove('open'); }
-    function closeTableModalOnBg(e) { if (e.target.id === 'fullTableModal') closeFullTableModal(); }
-
-    function closeModal() { document.getElementById('matchModal').classList.remove('open'); }
-    function closeModalOnBg(e) { if (e.target.id === 'matchModal') closeModal(); }
-
-    function renderAll() {
-      renderMembers();
-      renderMiniTable();
-      renderFilters();
-      renderMatches();
-      if (document.getElementById('viewStats').style.display === 'flex') {
-        renderStatsPage();
-      }
-    }
-
-    function renderMembers() {
-      const wrap = document.getElementById('membersList');
-      wrap.innerHTML = state.members.map(m => `
-        <div class="member-pill">
-          <span class="dot" style="background:${m.color};"></span>
-          <span>${m.name}</span>
-          <button class="del-btn" onclick="window.removeMember('${m.id}')">×</button>
-        </div>
-      `).join('');
-    }
-
-    function renderFilters() {
-      const select = document.getElementById('filterSelect');
-      const cur = select.value;
-      let opts = `
-        <option value="ALL">All Competitions</option>
-        <option value="UCL">UEFA Champions League</option>
-        <option value="CAT_A">Category A Only</option>
-        <option value="CAT_B">Category B Only</option>
-        <option value="CAT_C">Category C Only</option>
-        <option value="UNASSIGNED">Unassigned Only</option>
-      `;
-      state.members.forEach(m => {
-        opts += `<option value="${m.id}" ${cur === m.id ? 'selected' : ''}>Claimed: ${m.name}</option>`;
-      });
-      select.innerHTML = opts;
-    }
-
-    function renderMatches() {
-      const container = document.getElementById('matchesContainer');
-      const venueFilter = document.getElementById('filterVenue').value;
-      const catFilter = document.getElementById('filterSelect').value;
-
-      const filtered = state.matches.filter(m => {
-        if (venueFilter === 'HOME' && m.venue !== 'H') return false;
-        if (venueFilter === 'AWAY' && m.venue !== 'A') return false;
-
-        if (catFilter === 'ALL') return true;
-        if (catFilter === 'UNASSIGNED') return m.claimedBy === null;
-        if (catFilter === 'UCL') return m.comp.includes('Champions League');
-        if (catFilter === 'CAT_A') return m.cat === 'A';
-        if (catFilter === 'CAT_B') return m.cat === 'B';
-        if (catFilter === 'CAT_C') return m.cat === 'C';
-        return m.claimedBy === catFilter;
-      });
-
-      if (currentView === 'grid') {
-        container.className = 'matches-grid';
-        container.innerHTML = filtered.map(m => {
-          const assigned = state.members.find(x => x.id === m.claimedBy);
-
-          return `
-            <div class="fixture-card" onclick="window.openMatchDetails('${m.id}')">
-              <div class="card-top">
-                <div style="display:flex; gap:6px; align-items:center;">
-                  <span class="loc-tag loc-${m.venue}">${m.venue === 'H' ? 'HOME' : 'AWAY'}</span>
-                  <span class="cat-tag cat-${m.cat}">${m.comp}</span>
-                </div>
-                ${assigned ? `<button class="btn-pass-wa" onclick="window.shareMatchWhatsApp('${m.id}', event)">💬 Share Pass</button>` : ''}
-              </div>
-
-              <div class="teams-row">
-                <div class="team-details">
-                  <div class="team-name">vs ${m.vs}</div>
-                  <div class="match-meta">${m.date} • ${m.time}</div>
-                  ${m.status === 'played' && m.score ? `<div style="font-size:0.75rem; color:#10b981; font-weight:700; margin-top:2px;">FT: ${m.score}</div>` : ''}
-                  ${m.status === 'live' && m.score ? `<div style="font-size:0.75rem; color:#ef4444; font-weight:700; margin-top:2px;">🔴 LIVE: ${m.score}</div>` : ''}
-                </div>
-                ${m.logo ? `<img src="${m.logo}" class="team-crest" alt="${m.vs}" onerror="this.style.display='none'" />` : ''}
-              </div>
-
-              <div class="alloc-box" onclick="event.stopPropagation()">
-                <div class="alloc-status">
-                  <span>Ticket Pass</span>
-                  <span style="font-weight:700; color:${assigned ? '#22c55e' : 'var(--text-sub)'}">
-                    ${assigned ? 'Claimed: ' + assigned.name : 'Unassigned'}
-                  </span>
-                </div>
-                <div class="claim-btns">
-                  ${state.members.map(mem => {
-                    const isClaimed = m.claimedBy === mem.id;
-                    const style = isClaimed ? `background:${mem.color}; border-color:${mem.color};` : '';
-                    return `
-                      <button class="claim-btn ${isClaimed ? 'claimed' : ''}" style="${style}" onclick="window.toggleTicket('${m.id}', '${mem.id}', event)">
-                        ${isClaimed ? '✓ ' : '+ '} ${mem.name}
-                      </button>
-                    `;
-                  }).join('')}
-                </div>
-              </div>
-            </div>
-          `;
-        }).join('');
-      } else {
-        container.className = 'matches-list';
-        container.innerHTML = filtered.map(m => {
-          const assigned = state.members.find(x => x.id === m.claimedBy);
-
-          return `
-            <div class="list-item" onclick="window.openMatchDetails('${m.id}')">
-              <div style="display:flex; flex-direction:column; gap:2px;">
-                <span class="loc-tag loc-${m.venue}" style="text-align:center;">${m.venue === 'H' ? 'HOME' : 'AWAY'}</span>
-                <span class="cat-tag cat-${m.cat}" style="text-align:center;">${m.cat}</span>
-              </div>
-              <div>
-                <div style="font-weight:700;">vs ${m.vs}</div>
-                <div style="font-size:0.75rem; color:var(--text-sub);">${m.comp} • ${m.date} (${m.time})</div>
-              </div>
-              ${m.logo ? `<img src="${m.logo}" class="team-crest" style="width:28px;height:28px;" alt="${m.vs}" onerror="this.style.display='none'" />` : '<div></div>'}
-              <div style="font-size:0.8rem; font-weight:600; color:${assigned ? '#22c55e' : 'var(--text-sub)'};">
-                ${assigned ? 'Claimed: ' + assigned.name : 'Unassigned'}
-              </div>
-              <div class="claim-btns" onclick="event.stopPropagation()">
-                ${state.members.map(mem => {
-                  const isClaimed = m.claimedBy === mem.id;
-                  const style = isClaimed ? `background:${mem.color}; border-color:${mem.color};` : '';
-                  return `
-                    <button class="claim-btn ${isClaimed ? 'claimed' : ''}" style="${style}" onclick="window.toggleTicket('${m.id}', '${mem.id}', event)">
-                      ${isClaimed ? '✓ ' : '+ '} ${mem.name}
-                    </button>
-                  `;
-                }).join('')}
-              </div>
-              <div>
-                ${assigned ? `<button class="btn-pass-wa" onclick="window.shareMatchWhatsApp('${m.id}', event)">💬</button>` : ''}
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-    }
-
-    function renderStatsPage() {
-      const counts = {};
-      const catCounts = {};
-      state.members.forEach(m => {
-        counts[m.id] = 0;
-        catCounts[m.id] = { A: 0, B: 0, C: 0, Cup: 0 };
-      });
-      let unassignedCount = 0;
-
-      state.matches.forEach(m => {
-        if (m.claimedBy && counts[m.claimedBy] !== undefined) {
-          counts[m.claimedBy]++;
-          if (m.cat === 'A') catCounts[m.claimedBy].A++;
-          else if (m.cat === 'B') catCounts[m.claimedBy].B++;
-          else if (m.cat === 'C') catCounts[m.claimedBy].C++;
-          else catCounts[m.claimedBy].Cup++;
-        } else {
-          unassignedCount++;
-        }
-      });
-
-      let talliesHtml = state.members.map(m => `
-        <div class="stat-tally-box" style="border-top: 3px solid ${m.color};">
-          <div class="num" style="color:${m.color};">${counts[m.id] || 0}</div>
-          <div class="lbl">${m.name}'s Games</div>
-        </div>
-      `).join('');
-
-      talliesHtml += `
-        <div class="stat-tally-box" style="border-top: 3px solid #64748b;">
-          <div class="num" style="color:var(--text-sub);">${unassignedCount}</div>
-          <div class="lbl">Unallocated</div>
-        </div>
-        <div class="stat-tally-box" style="border-top: 3px solid var(--cat-b);">
-          <div class="num" style="color:var(--text-main);">${state.matches.length}</div>
-          <div class="lbl">Total Fixtures</div>
-        </div>
-      `;
-      document.getElementById('statsTalliesGrid').innerHTML = talliesHtml;
-
-      document.getElementById('memberStatsTableBody').innerHTML = state.members.map(m => `
-        <tr>
-          <td><strong style="color:${m.color};">${m.name}</strong></td>
-          <td><strong>${counts[m.id]}</strong></td>
-          <td>${catCounts[m.id].A}</td>
-          <td>${catCounts[m.id].B}</td>
-          <td>${catCounts[m.id].C}</td>
-          <td>${catCounts[m.id].Cup}</td>
-        </tr>
-      `).join('');
-
-      document.getElementById('attendeeLogTableBody').innerHTML = state.matches.map(m => {
-        const assigned = state.members.find(x => x.id === m.claimedBy);
-        return `
-          <tr>
-            <td><strong>vs ${m.vs}</strong></td>
-            <td><span class="loc-tag loc-${m.venue}">${m.venue === 'H' ? 'HOME' : 'AWAY'}</span></td>
-            <td><span class="cat-tag cat-${m.cat}">${m.cat}</span></td>
-            <td>${m.date} (${m.time})</td>
-            <td>${m.comp}</td>
-            <td>${assigned ? `<strong style="color:${assigned.color};">✓ ${assigned.name}</strong>` : '<span style="color:var(--text-sub);">Unassigned</span>'}</td>
-            <td>${assigned ? `<button class="btn-pass-wa" onclick="window.shareMatchWhatsApp('${m.id}', event)">💬 Send Pass</button>` : '-'}</td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    window.toggleTheme = toggleTheme;
-    window.switchMainTab = switchMainTab;
-    window.setView = setView;
-    window.addMember = addMember;
-    window.removeMember = removeMember;
-    window.toggleTicket = toggleTicket;
-    window.openFullTableModal = openFullTableModal;
-    window.closeFullTableModal = closeFullTableModal;
-    window.closeTableModalOnBg = closeTableModalOnBg;
-    window.openMatchDetails = openMatchDetails;
-    window.closeModal = closeModal;
-    window.closeModalOnBg = closeModalOnBg;
-    window.shareMatchWhatsApp = shareMatchWhatsApp;
-    window.copyFullSeasonWhatsApp = copyFullSeasonWhatsApp;
-    window.renderMatches = renderMatches;
-    window.fetchLiveScheduleData = fetchLiveScheduleData;
-
-    renderAll();
-    initCountdown();
-    fetchLiveStandings();
-  </script>
-</body>
-</html>
+          oppLineup: { fw: [{n:'Schade',num:7},{n:'Wissa',num:11},{n:'Mbeumo',num:19}], dm: [{n:'Damsgaard',num:24},{n:'Nørgaard',num:6},{n:'Janelt',num:27}], df: [{n:'Lewis-Potter',num:23},{n:'Pinnock',num:5},{n:'Collins',num:22},{n:'Roerslev',num:30}], gk: [{n:'Flekken
