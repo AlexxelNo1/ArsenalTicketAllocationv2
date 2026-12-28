@@ -175,7 +175,6 @@
     .mini-table tr.highlight { background: rgba(219, 0, 7, 0.1); font-weight: 700; border-radius: 4px; }
     .mini-crest { width: 14px; height: 14px; object-fit: contain; vertical-align: middle; margin-right: 4px; }
 
-    /* Clean single-row toolbar alignment */
     .controls-bar {
       display: flex; justify-content: space-between; align-items: center;
       flex-wrap: wrap; gap: 10px;
@@ -461,25 +460,23 @@
 
     <!-- STATS VIEW -->
     <div id="viewStats" style="display: none; flex-direction:column; gap:16px;">
+      <div class="controls-bar">
+        <div class="controls-left">
+          <select id="statsVenueFilter" class="filter-select" onchange="renderStatsPage()">
+            <option value="HOME" selected>🏠 Home Fixtures Only</option>
+            <option value="ALL">🌐 All Matches (Home & Away)</option>
+            <option value="AWAY">✈️ Away Matches Only</option>
+          </select>
+        </div>
+      </div>
+
       <div class="stats-tally-grid" id="statsTalliesGrid"></div>
 
       <div class="panel">
         <h2 style="font-size:0.85rem; text-transform:uppercase; color:var(--text-sub); letter-spacing:1px; margin-bottom:10px;">Attendee Allocation Summary</h2>
         <div class="table-scroll">
           <table class="stats-table">
-            <thead>
-              <tr>
-                <th>Member</th>
-                <th>Total</th>
-                <th>Cat A+</th>
-                <th>Cat A</th>
-                <th>Cat B+</th>
-                <th>Cat B</th>
-                <th>Cat C</th>
-                <th>Home TBC</th>
-                <th>Away</th>
-              </tr>
-            </thead>
+            <thead id="memberStatsTableHead"></thead>
             <tbody id="memberStatsTableBody"></tbody>
           </table>
         </div>
@@ -894,7 +891,7 @@
 
     function reapplyAllCategories() {
       state.matches.forEach(function (m) {
-        var res = resolveCategory(m.comp, m.vs, m.venue);
+        var res = resolveCategory(m.comp, m.vsFull || m.vs, m.venue);
         m.cat = res.cat;
         m.catSource = res.source;
         m.autoCat = res.autoCat;
@@ -930,6 +927,7 @@
       var existingByKey = {};
       var existingByFdId = {};
       state.matches.forEach(function (m) {
+        existingByKey[matchFixtureKey(m.comp, m.venue, m.vsFull || m.vs)] = m;
         existingByKey[matchFixtureKey(m.comp, m.venue, m.vs)] = m;
         if (m.fdId) existingByFdId[m.fdId] = m;
       });
@@ -995,7 +993,6 @@
         merged.push(matchObj);
       });
 
-      // Keep extra cup/seed games not returned by football-data.org free tier
       state.matches.forEach(function (m) {
         if (!usedIds[m.id]) merged.push(m);
       });
@@ -1628,39 +1625,66 @@
     }
 
     function renderStatsPage() {
+      var filterEl = document.getElementById('statsVenueFilter');
+      var venueFilter = filterEl ? filterEl.value : 'HOME';
+      var showHomeCols = (venueFilter !== 'AWAY');
+      var showAwayCol = (venueFilter !== 'HOME');
+
+      var statsMatches = state.matches.filter(function (m) {
+        if (venueFilter === 'HOME') return m.venue === 'H';
+        if (venueFilter === 'AWAY') return m.venue === 'A';
+        return true;
+      });
+
       var counts = {};
       var catCounts = {};
       state.members.forEach(function (m) {
         counts[m.id] = 0;
         catCounts[m.id] = { 'A+': 0, A: 0, 'B+': 0, B: 0, C: 0, TBC: 0, Away: 0 };
       });
-      var unassignedHomeCount = 0;
-      var homeCount = state.matches.filter(function (m) { return m.venue === 'H'; }).length;
+      var unassignedCount = 0;
 
-      state.matches.forEach(function (m) {
+      statsMatches.forEach(function (m) {
         if (m.claimedBy && counts[m.claimedBy] !== undefined) {
           counts[m.claimedBy]++;
           if (m.venue !== 'H') catCounts[m.claimedBy].Away++;
           else if (catCounts[m.claimedBy][m.cat] !== undefined) catCounts[m.claimedBy][m.cat]++;
           else catCounts[m.claimedBy].TBC++;
-        } else if (m.venue === 'H') {
-          unassignedHomeCount++;
+        } else {
+          unassignedCount++;
         }
       });
+
+      var unassignedLabel = venueFilter === 'HOME' ? 'Unallocated Home' : (venueFilter === 'AWAY' ? 'Unallocated Away' : 'Unallocated');
+      var totalLabel = venueFilter === 'HOME' ? 'Home Fixtures' : (venueFilter === 'AWAY' ? 'Away Fixtures' : 'Total Fixtures');
 
       var talliesHtml = state.members.map(function (m) {
         return '<div class="stat-tally-box" style="border-top: 3px solid ' + m.color + ';"><div class="num" style="color:' + m.color + ';">' + (counts[m.id] || 0) + '</div><div class="lbl">' + escapeHtml(m.name) + "'s Games</div></div>";
       }).join('');
-      talliesHtml += '<div class="stat-tally-box" style="border-top: 3px solid #64748b;"><div class="num" style="color:var(--text-sub);">' + unassignedHomeCount + '</div><div class="lbl">Unallocated Home</div></div>';
-      talliesHtml += '<div class="stat-tally-box" style="border-top: 3px solid var(--cat-b);"><div class="num" style="color:var(--text-main);">' + homeCount + '</div><div class="lbl">Home Fixtures</div></div>';
+      talliesHtml += '<div class="stat-tally-box" style="border-top: 3px solid #64748b;"><div class="num" style="color:var(--text-sub);">' + unassignedCount + '</div><div class="lbl">' + unassignedLabel + '</div></div>';
+      talliesHtml += '<div class="stat-tally-box" style="border-top: 3px solid var(--cat-b);"><div class="num" style="color:var(--text-main);">' + statsMatches.length + '</div><div class="lbl">' + totalLabel + '</div></div>';
       document.getElementById('statsTalliesGrid').innerHTML = talliesHtml;
+
+      var headCols = '<th>Member</th><th>Total</th>' +
+        (showHomeCols ? '<th>Cat A+</th><th>Cat A</th><th>Cat B+</th><th>Cat B</th><th>Cat C</th><th>Home TBC</th>' : '') +
+        (showAwayCol ? '<th>Away</th>' : '');
+      document.getElementById('memberStatsTableHead').innerHTML = '<tr>' + headCols + '</tr>';
 
       document.getElementById('memberStatsTableBody').innerHTML = state.members.map(function (m) {
         var c = catCounts[m.id];
-        return '<tr><td><strong style="color:' + m.color + ';">' + escapeHtml(m.name) + '</strong></td><td><strong>' + counts[m.id] + '</strong></td><td>' + c['A+'] + '</td><td>' + c.A + '</td><td>' + c['B+'] + '</td><td>' + c.B + '</td><td>' + c.C + '</td><td>' + c.TBC + '</td><td>' + c.Away + '</td></tr>';
+        return '<tr><td><strong style="color:' + m.color + ';">' + escapeHtml(m.name) + '</strong></td><td><strong>' + counts[m.id] + '</strong></td>' +
+          (showHomeCols ? ('<td>' + c['A+'] + '</td><td>' + c.A + '</td><td>' + c['B+'] + '</td><td>' + c.B + '</td><td>' + c.C + '</td><td>' + c.TBC + '</td>') : '') +
+          (showAwayCol ? ('<td>' + c.Away + '</td>') : '') +
+        '</tr>';
       }).join('');
 
-      document.getElementById('attendeeLogTableBody').innerHTML = state.matches.map(function (m) {
+      if (statsMatches.length === 0) {
+        document.getElementById('attendeeLogTableBody').innerHTML =
+          '<tr><td colspan="7" style="text-align:center; color:var(--text-sub);">No fixtures match this filter.</td></tr>';
+        return;
+      }
+
+      document.getElementById('attendeeLogTableBody').innerHTML = statsMatches.map(function (m) {
         var assigned = state.members.find(function (x) { return x.id === m.claimedBy; });
         var isUcl = compCode(m.comp) === 'UCL';
         return '<tr>' +
