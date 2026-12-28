@@ -14,8 +14,6 @@
       --text-sub: #656d76;
       --hover-bg: #eaeef2;
       --inner-bg: #f6f8fa;
-      --pitch-bg: #2d6a4f;
-      --pitch-line: rgba(255,255,255,0.35);
       --banner-bg: #fffbeb;
       --banner-border: #f59e0b;
       --banner-text: #92400e;
@@ -30,8 +28,6 @@
       --text-sub: #8b949e;
       --hover-bg: #1c2430;
       --inner-bg: #0d1117;
-      --pitch-bg: #1b4332;
-      --pitch-line: rgba(255,255,255,0.25);
       --banner-bg: rgba(245, 158, 11, 0.12);
       --banner-border: rgba(245, 158, 11, 0.45);
       --banner-text: #fcd34d;
@@ -41,7 +37,6 @@
       --afc-red: #db0007;
       --afc-dark-red: #9e0005;
       --afc-navy: #023474;
-      --afc-gold: #9c824a;
       --cat-a-plus: #be123c;
       --cat-a: #ef4444;
       --cat-b-plus: #6366f1;
@@ -53,7 +48,7 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text-main); padding: 16px 12px 72px; display: flex; justify-content: center; }
-    .container { width: 100%; max-width: 1100px; display: flex; flex-direction: column; gap: 16px; }
+    .container { width: 100%; max-width: 1120px; display: flex; flex-direction: column; gap: 16px; }
 
     #errorBanner {
       display: none;
@@ -98,128 +93,73 @@
       gap: 6px;
       transition: 0.15s;
       text-decoration: none;
+      white-space: nowrap;
     }
     .btn:hover { background: #b50006; }
     .btn-secondary { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); color: #fff; }
     .btn-secondary:hover { background: rgba(255,255,255,0.25); }
-    .btn-sync {
-      background: var(--card-bg);
-      color: var(--text-main);
-      border: 1px solid var(--card-border);
-    }
+    .btn-sync { background: var(--card-bg); color: var(--text-main); border: 1px solid var(--card-border); }
     .btn-sync:hover { background: var(--hover-bg); border-color: var(--cat-b); }
     .btn-sync:disabled { opacity: 0.65; cursor: wait; }
     .btn-sm { padding: 5px 10px; font-size: 0.74rem; border-radius: 6px; }
     .btn-wa { background: #25d366; color: #000; font-weight: 700; }
     .btn-wa:hover { background: #20ba5a; }
     .btn-pass-wa {
-      background: #25d366;
-      color: #000;
-      font-weight: 700;
-      font-size: 0.74rem;
-      border: none;
-      padding: 4px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      white-space: nowrap;
+      background: #25d366; color: #000; font-weight: 700; font-size: 0.74rem;
+      border: none; padding: 4px 10px; border-radius: 6px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
     }
 
     @keyframes spin { to { transform: rotate(360deg); } }
     .sync-icon { display: inline-block; }
     .syncing .sync-icon { animation: spin 0.9s linear infinite; }
 
-    .sync-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .last-sync-label { font-size: 0.74rem; color: var(--text-sub); }
-    .last-sync-label.err { color: #ef4444; font-weight: 600; }
-
     .nav-tabs { display: flex; gap: 8px; border-bottom: 2px solid var(--card-border); padding-bottom: 8px; flex-wrap: wrap; }
     .nav-tab {
-      background: transparent;
-      border: none;
-      color: var(--text-sub);
-      font-weight: 700;
-      font-size: 0.88rem;
-      padding: 8px 16px;
-      border-radius: 8px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.15s;
+      background: transparent; border: none; color: var(--text-sub); font-weight: 700;
+      font-size: 0.88rem; padding: 8px 16px; border-radius: 8px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s;
     }
     .nav-tab.active {
-      background: var(--card-bg);
-      color: var(--text-main);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-      border: 1px solid var(--card-border);
+      background: var(--card-bg); color: var(--text-main);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1); border: 1px solid var(--card-border);
     }
 
     .top-dashboard { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 14px; }
     @media (max-width: 900px) { .top-dashboard { grid-template-columns: 1fr; } }
 
     .dashboard-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column;
+      justify-content: space-between; gap: 8px;
     }
     .dashboard-card h2 {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      color: var(--text-sub);
-      letter-spacing: 1px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      font-size: 0.78rem; text-transform: uppercase; color: var(--text-sub);
+      letter-spacing: 1px; display: flex; justify-content: space-between; align-items: center;
     }
 
     .members-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; }
     .member-pill {
-      background: var(--inner-bg);
-      border: 1px solid var(--card-border);
-      padding: 4px 10px;
-      border-radius: 20px;
-      font-size: 0.78rem;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      background: var(--inner-bg); border: 1px solid var(--card-border);
+      padding: 4px 10px; border-radius: 20px; font-size: 0.78rem;
+      display: flex; align-items: center; gap: 6px;
     }
     .member-pill .dot { width: 8px; height: 8px; border-radius: 50%; }
     .member-pill .del-btn { background: none; border: none; color: var(--text-sub); cursor: pointer; font-size: 0.9rem; }
     .member-pill .del-btn:hover { color: #ff5c5c; }
     .add-form { display: flex; gap: 6px; margin-top: 4px; }
     .add-form input {
-      background: var(--inner-bg);
-      border: 1px solid var(--card-border);
-      color: var(--text-main);
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      flex: 1;
+      background: var(--inner-bg); border: 1px solid var(--card-border);
+      color: var(--text-main); padding: 6px 10px; border-radius: 6px; font-size: 0.8rem; flex: 1;
     }
 
     .next-match-box { display: flex; flex-direction: column; gap: 6px; }
     .next-match-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .next-match-title { font-size: 0.95rem; font-weight: 700; }
     .next-attendee-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 12px;
-      background: var(--inner-bg);
-      border: 1px solid var(--card-border);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      align-self: flex-start;
-      margin-top: 2px;
+      font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 12px;
+      background: var(--inner-bg); border: 1px solid var(--card-border);
+      display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; margin-top: 2px;
     }
     .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 4px; text-align: center; }
     .countdown-unit { background: var(--inner-bg); border: 1px solid var(--card-border); border-radius: 6px; padding: 6px 2px; }
@@ -235,67 +175,49 @@
     .mini-table tr.highlight { background: rgba(219, 0, 7, 0.1); font-weight: 700; border-radius: 4px; }
     .mini-crest { width: 14px; height: 14px; object-fit: contain; vertical-align: middle; margin-right: 4px; }
 
-    .controls-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    .controls-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .filter-select {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      color: var(--text-main);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.85rem;
+    /* Clean single-row toolbar alignment */
+    .controls-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px;
     }
-
+    .controls-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .filter-select {
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      color: var(--text-main); padding: 7px 11px; border-radius: 8px; font-size: 0.83rem;
+    }
     .view-toggle {
-      display: inline-flex;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 8px;
-      overflow: hidden;
+      display: inline-flex; background: var(--card-bg);
+      border: 1px solid var(--card-border); border-radius: 8px; overflow: hidden;
     }
     .view-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-sub);
-      padding: 8px 14px;
-      font-size: 0.8rem;
-      cursor: pointer;
-      font-weight: 600;
+      background: transparent; border: none; color: var(--text-sub);
+      padding: 7px 12px; font-size: 0.8rem; cursor: pointer; font-weight: 600;
     }
     .view-btn.active { background: var(--hover-bg); color: var(--text-main); }
 
+    .sync-wrap {
+      display: flex; align-items: center; gap: 10px;
+      margin-left: auto; flex-shrink: 0; flex-wrap: wrap;
+    }
+    .last-sync-label { font-size: 0.74rem; color: var(--text-sub); white-space: nowrap; }
+    .last-sync-label.err { color: #ef4444; font-weight: 600; }
+    .last-sync-label.warn { color: #d97706; font-weight: 600; }
+
     .tbc-banner {
-      background: var(--banner-bg);
-      border: 1px solid var(--banner-border);
-      color: var(--banner-text);
-      border-radius: 10px;
-      padding: 10px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.82rem;
+      background: var(--banner-bg); border: 1px solid var(--banner-border);
+      color: var(--banner-text); border-radius: 10px; padding: 10px 14px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; font-size: 0.82rem;
     }
-    .tbc-banner.error {
-      background: rgba(239, 68, 68, 0.1);
-      border-color: rgba(239, 68, 68, 0.45);
-      color: #ef4444;
-    }
+    .tbc-banner.error { background: rgba(239, 68, 68, 0.1); border-color: rgba(239, 68, 68, 0.45); color: #ef4444; }
     .tbc-banner-text { display: flex; flex-direction: column; gap: 2px; }
     .tbc-banner-sub { font-size: 0.75rem; opacity: 0.9; }
     .tbc-banner-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 
     .cat-tag, .cat-select {
-      font-size: 0.68rem;
-      font-weight: 800;
-      padding: 3px 7px;
-      border-radius: 4px;
-      text-transform: uppercase;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      white-space: nowrap;
+      font-size: 0.68rem; font-weight: 800; padding: 3px 7px; border-radius: 4px;
+      text-transform: uppercase; display: inline-flex; align-items: center;
+      justify-content: center; white-space: nowrap;
     }
     .cat-select { cursor: pointer; outline: none; font-family: inherit; padding-right: 4px; }
     .cat-select option { background: var(--card-bg); color: var(--text-main); font-weight: 600; }
@@ -315,18 +237,11 @@
 
     .matches-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
     .fixture-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transition: border-color 0.15s;
-      cursor: pointer;
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 12px; padding: 16px; display: flex; flex-direction: column;
+      gap: 12px; transition: border-color 0.15s; cursor: pointer;
     }
     .fixture-card:hover { border-color: var(--cat-b); }
-
     .card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
     .badges-row { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
     .teams-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -336,39 +251,25 @@
     .team-crest { width: 38px; height: 38px; object-fit: contain; flex-shrink: 0; }
 
     .alloc-box {
-      background: var(--inner-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 8px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      cursor: default;
+      background: var(--inner-bg); border: 1px solid var(--card-border);
+      border-radius: 8px; padding: 10px; display: flex; flex-direction: column;
+      gap: 8px; cursor: default;
     }
     .alloc-status { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; text-transform: uppercase; color: var(--text-sub); }
     .claim-btns { display: flex; flex-wrap: wrap; gap: 6px; }
     .claim-btn {
-      border: 1px solid var(--card-border);
-      background: var(--card-bg);
-      color: var(--text-sub);
-      border-radius: 16px;
-      padding: 5px 12px;
-      font-size: 0.78rem;
-      cursor: pointer;
+      border: 1px solid var(--card-border); background: var(--card-bg);
+      color: var(--text-sub); border-radius: 16px; padding: 5px 12px;
+      font-size: 0.78rem; cursor: pointer;
     }
     .claim-btn.claimed { color: #fff; font-weight: 700; border-color: transparent; }
 
     .matches-list { display: flex; flex-direction: column; gap: 10px; }
     .list-item {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 10px;
-      padding: 12px 16px;
-      display: grid;
-      grid-template-columns: 118px 1.4fr 38px 1fr auto auto;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 10px; padding: 12px 16px; display: grid;
+      grid-template-columns: 118px 1.4fr 38px 1fr auto auto; align-items: center;
+      gap: 12px; cursor: pointer;
     }
     .list-item:hover { border-color: var(--cat-b); }
     .list-badges { display: flex; flex-direction: column; gap: 4px; }
@@ -376,16 +277,13 @@
     @media (max-width: 768px) {
       .list-item { grid-template-columns: 1fr; gap: 8px; }
       .list-badges { flex-direction: row; align-items: center; flex-wrap: wrap; }
+      .sync-wrap { margin-left: 0; width: 100%; justify-content: space-between; }
     }
 
     .empty-state {
-      background: var(--card-bg);
-      border: 1px dashed var(--card-border);
-      border-radius: 12px;
-      padding: 28px;
-      text-align: center;
-      color: var(--text-sub);
-      font-size: 0.88rem;
+      background: var(--card-bg); border: 1px dashed var(--card-border);
+      border-radius: 12px; padding: 28px; text-align: center;
+      color: var(--text-sub); font-size: 0.88rem;
     }
 
     .modal-overlay {
@@ -395,203 +293,56 @@
     }
     .modal-overlay.open { display: flex; }
     .modal-card {
-      background: var(--modal-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      width: 100%;
-      max-width: 820px;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 22px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+      background: var(--modal-bg); border: 1px solid var(--card-border);
+      border-radius: 16px; width: 100%; max-width: 740px; max-height: 90vh;
+      overflow-y: auto; padding: 22px; box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+      display: flex; flex-direction: column; gap: 16px;
     }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--card-border); padding-bottom: 12px; gap: 10px; }
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--card-border); padding-bottom: 12px; gap: 10px;
+    }
     .modal-title { display: flex; align-items: center; gap: 12px; }
-    .modal-title h3 { font-size: 1.25rem; font-weight: 800; }
+    .modal-title h3 { font-size: 1.2rem; font-weight: 800; }
     .modal-close { background: none; border: none; font-size: 1.4rem; color: var(--text-sub); cursor: pointer; }
 
-    .detail-status-bar {
-      background: var(--inner-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.78rem;
-      color: var(--text-sub);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
+    .summary-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;
     }
-    .detail-status-bar.err {
-      background: rgba(239, 68, 68, 0.08);
-      border-color: rgba(239, 68, 68, 0.4);
-      color: #ef4444;
+    .summary-item {
+      background: var(--inner-bg); border: 1px solid var(--card-border);
+      border-radius: 10px; padding: 10px 12px;
     }
-    .detail-status-bar.loading {
-      border-color: rgba(59, 130, 246, 0.45);
-      color: var(--cat-b);
-    }
-    .detail-empty {
-      font-size: 0.78rem;
-      color: var(--text-sub);
-      font-style: italic;
-      padding: 4px 0;
-    }
-
-    .post-match-box {
-      background: var(--inner-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 10px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .stats-table-full { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
-    .stats-table-full tr { border-bottom: 1px solid var(--card-border); }
-    .stats-table-full tr:last-child { border-bottom: none; }
-    .stats-table-full td { padding: 6px 4px; }
-    .stats-table-full td.center-lbl { text-align: center; color: var(--text-sub); font-weight: 700; text-transform: uppercase; font-size: 0.7rem; }
-    .stats-table-full td.val-afc { text-align: left; font-weight: 800; color: var(--afc-red); width: 32%; }
-    .stats-table-full td.val-opp { text-align: right; font-weight: 800; color: var(--cat-b); width: 32%; }
-
-    .rating-header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .rating-tabs {
-      display: inline-flex;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 7px;
-      overflow: hidden;
-    }
-    .rating-tab {
-      background: transparent;
-      border: none;
-      padding: 4px 10px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-sub);
-      cursor: pointer;
-    }
-    .rating-tab.active { background: var(--hover-bg); color: var(--text-main); }
-
-    .rating-chip {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      padding: 4px 8px;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .rating-sub-tag {
-      font-size: 0.65rem;
-      color: var(--text-sub);
-      font-weight: 600;
-    }
-    .rating-badge { padding: 2px 6px; border-radius: 4px; font-size: 0.72rem; font-weight: 800; color: #fff; }
-    .rating-high { background: #10b981; }
-    .rating-med { background: #3b82f6; }
-    .rating-low { background: #d97706; }
-
-    .pitch-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 640px) { .pitch-duo { grid-template-columns: 1fr; } }
-    .pitch-wrapper {
-      background: var(--pitch-bg);
-      border: 2px solid var(--pitch-line);
-      border-radius: 12px;
-      padding: 14px 8px;
-      position: relative;
-      min-height: 340px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: inset 0 0 40px rgba(0,0,0,0.4);
-    }
-    .pitch-header { text-align: center; font-weight: 800; font-size: 0.8rem; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.8); z-index: 2; }
-    .pitch-line-center { position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: var(--pitch-line); }
-    .pitch-row { display: flex; justify-content: space-around; z-index: 2; margin: 3px 0; gap: 4px; }
-    .player-node { display: flex; flex-direction: column; align-items: center; gap: 2px; position: relative; max-width: 78px; }
-    .player-dot-wrap { position: relative; display: inline-flex; }
-    .player-dot {
-      width: 22px; height: 22px; border-radius: 50%; display: flex;
-      align-items: center; justify-content: center; font-size: 0.62rem;
-      font-weight: 800; color: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.5);
-      border: 1px solid rgba(255,255,255,0.65);
-    }
-    .pitch-rating {
-      position: absolute;
-      top: -6px;
-      right: -14px;
-      font-size: 0.56rem;
-      font-weight: 800;
-      padding: 1px 3px;
-      border-radius: 4px;
-      color: #fff;
-      line-height: 1.1;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.5);
-    }
-    .player-name {
-      font-size: 0.63rem;
-      font-weight: 700;
-      color: #fff;
-      background: rgba(0,0,0,0.62);
-      padding: 1px 4px;
-      border-radius: 4px;
-      white-space: nowrap;
-      max-width: 76px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .pitch-empty {
-      color: rgba(255,255,255,0.88);
-      text-align: center;
-      padding: 24px 12px;
-      font-size: 0.78rem;
-      z-index: 2;
-      margin: auto 0;
+    .summary-item .s-lbl { font-size: 0.68rem; text-transform: uppercase; color: var(--text-sub); letter-spacing: 0.5px; }
+    .summary-item .s-val { font-size: 0.92rem; font-weight: 700; margin-top: 3px; }
+    .free-tier-note {
+      background: var(--inner-bg); border: 1px solid var(--card-border);
+      border-radius: 8px; padding: 8px 12px; font-size: 0.76rem; color: var(--text-sub);
     }
 
     .stats-tally-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
-    .stat-tally-box { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 10px; padding: 12px; text-align: center; }
+    .stat-tally-box {
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 10px; padding: 12px; text-align: center;
+    }
     .stat-tally-box .num { font-size: 1.6rem; font-weight: 800; }
     .stat-tally-box .lbl { font-size: 0.72rem; text-transform: uppercase; color: var(--text-sub); margin-top: 2px; }
 
-    .table-scroll { width: 100%; overflow-x: auto; border-radius: 12px; border: 1px solid var(--card-border); background: var(--card-bg); }
+    .table-scroll {
+      width: 100%; overflow-x: auto; border-radius: 12px;
+      border: 1px solid var(--card-border); background: var(--card-bg);
+    }
     .stats-table { width: 100%; border-collapse: collapse; background: var(--card-bg); min-width: 520px; }
     .stats-table th, .stats-table td { padding: 10px 12px; text-align: left; font-size: 0.84rem; border-bottom: 1px solid var(--card-border); }
     .stats-table tr:last-child td { border-bottom: none; }
     .stats-table th { background: var(--inner-bg); color: var(--text-sub); text-transform: uppercase; font-size: 0.7rem; }
 
     .toast {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      background: #1f2328;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.35);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s, transform 0.2s;
-      z-index: 2000;
-      max-width: min(92vw, 640px);
-      text-align: center;
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: #1f2328; color: #fff; padding: 10px 16px; border-radius: 10px;
+      font-size: 0.82rem; font-weight: 600; box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s;
+      z-index: 2000; max-width: min(92vw, 640px); text-align: center;
       border-left: 4px solid #10b981;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -696,7 +447,7 @@
         </div>
 
         <div class="sync-wrap">
-          <span id="lastSyncLabel" class="last-sync-label">Not synced yet</span>
+          <span id="lastSyncLabel" class="last-sync-label">Checking live-data.json...</span>
           <button id="refreshBtn" class="btn btn-sync" onclick="refreshAllData({ force: true })">
             <span class="sync-icon">🔄</span>
             <span id="refreshBtnText">Refresh Data</span>
@@ -704,9 +455,7 @@
         </div>
       </div>
 
-      <!-- TBC / Quota Checker Banner -->
       <div id="tbcBanner" class="tbc-banner" style="display:none;"></div>
-
       <div id="matchesContainer"></div>
     </div>
 
@@ -760,7 +509,7 @@
 
   <!-- Modal: Full Table -->
   <div id="fullTableModal" class="modal-overlay" onclick="closeTableModalOnBg(event)">
-    <div class="modal-card" style="max-width:650px;">
+    <div class="modal-card" style="max-width:660px;">
       <div class="modal-header">
         <div class="modal-title">
           <img src="https://ssl.gstatic.com/onebox/media/sports/logos/optimized/4us2nCgl6kgZc0t3hpW75Q_500x500.png" style="width:32px; height:32px; object-fit:contain;" alt="" />
@@ -797,36 +546,10 @@
         </div>
       </div>
 
-      <div id="modalDetailStatus" class="detail-status-bar"></div>
+      <div id="modalSummaryGrid" class="summary-grid"></div>
 
-      <div id="modalPostMatchSection" style="display:none;" class="post-match-box">
-        <div style="font-weight:800; font-size:0.88rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; border-bottom:1px solid var(--card-border); padding-bottom:6px;">
-          <span id="postMatchScore"></span>
-          <span id="postMatchBadge" style="color:#10b981;">API-Football</span>
-        </div>
-
-        <div id="postMatchStatsWrap"></div>
-
-        <div id="postMatchRatingsContainer" style="margin-top:4px;">
-          <div class="rating-header-row">
-            <div style="font-size:0.75rem; text-transform:uppercase; color:var(--text-sub); font-weight:700;">⭐ Player Ratings</div>
-            <div id="postMatchRatingTabs" class="rating-tabs" style="display:none;"></div>
-          </div>
-          <div id="postMatchRatingsWrap" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
-        </div>
-      </div>
-
-      <div id="modalPitchContainer" class="pitch-duo">
-        <div class="pitch-wrapper">
-          <div class="pitch-header" id="modalArsenalFormationHeader">🔴 Arsenal</div>
-          <div class="pitch-line-center"></div>
-          <div id="modalArsenalLineup" style="display:flex; flex-direction:column; justify-content:space-between; flex:1;"></div>
-        </div>
-        <div class="pitch-wrapper">
-          <div class="pitch-header" id="modalOpponentHeader">🔵 Opponent</div>
-          <div class="pitch-line-center"></div>
-          <div id="modalOpponentLineup" style="display:flex; flex-direction:column; justify-content:space-between; flex:1;"></div>
-        </div>
+      <div class="free-tier-note">
+        Data synced via GitHub Actions from <strong>football-data.org</strong> (free tier): scores, kickoff updates, and PL standings are included automatically. Lineups, match stats, and player ratings require a paid football API plan.
       </div>
 
       <div style="display:flex; flex-direction:column; gap:8px;">
@@ -866,14 +589,8 @@
 
   <!-- Main App Script -->
   <script>
-    var API_FOOTBALL_KEY = "12277d2d4a0fc87e56c3b79df6e653b9";
-    var ARSENAL_TEAM_ID = 42;
-    var CURRENT_SEASON = 2026;
-    var AUTO_REFRESH_TTL_MS = 30 * 60 * 1000;
-    var DETAIL_EMPTY_TTL_MS = 15 * 60 * 1000;
-    var DETAIL_LIVE_TTL_MS = 2 * 60 * 1000;
-    var DETAIL_UPCOMING_TTL_MS = 5 * 60 * 1000;
-    var UPCOMING_AUTOFETCH_WINDOW_MS = 90 * 60 * 1000;
+    var ARSENAL_FD_ID = 57;
+    var LIVE_DATA_JSON_URL = "./live-data.json";
     var CATEGORIES_JSON_URL = "./categories.json";
     var ARSENAL_CATEGORIES_URL = "https://www.arsenal.com/news/match-categories-akM0b6z9Drrk";
 
@@ -977,10 +694,7 @@
 
     var LS_KEYS = {
       categories: 'afc_remote_categories_2627',
-      fixtures: 'afc_cached_fixtures_2627',
-      standings: 'afc_cached_standings_2627',
-      matchDetails: 'afc_match_details_2627',
-      lastSync: 'afc_last_sync_2627',
+      liveData: 'afc_live_data_2627',
       localState: 'afc_local_state_2627',
       theme: 'afc_theme_2627'
     };
@@ -1003,33 +717,31 @@
       try {
         var raw = localStorage.getItem(key);
         return raw ? JSON.parse(raw) : null;
-      } catch (e) {
-        return null;
-      }
+      } catch (e) { return null; }
     }
 
     function safeLsSet(key, val) {
-      try {
-        localStorage.setItem(key, JSON.stringify(val));
-      } catch (e) {}
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
     }
 
     function compCode(comp) {
       var c = String(comp || '').toLowerCase();
       if (c.indexOf('premier league') !== -1 || c === 'pl') return 'PL';
-      if (c.indexOf('champions') !== -1 || c === 'ucl') return 'UCL';
+      if (c.indexOf('champions') !== -1 || c === 'ucl' || c === 'cl') return 'UCL';
       if (c.indexOf('fa cup') !== -1 || c === 'fac') return 'FAC';
-      if (c.indexOf('efl') !== -1 || c.indexOf('carabao') !== -1 || c.indexOf('league cup') !== -1) return 'EFL';
+      if (c.indexOf('efl') !== -1 || c.indexOf('carabao') !== -1 || c.indexOf('league cup') !== -1 || c === 'flc') return 'EFL';
       if (c.indexOf('europa') !== -1 || c === 'uel') return 'UEL';
       return 'OTHER';
     }
 
     function normalizeTeam(name) {
-      var cleaned = String(name || '')
+      var raw = String(name || '');
+      if (raw.normalize) raw = raw.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      var cleaned = raw
         .toLowerCase()
         .replace(/&/g, ' and ')
         .replace(/['’‘.]/g, '')
-        .replace(/\b(a\s?fc|fc|cf|fk|losc|ssc|sk)\b/g, ' ')
+        .replace(/\b(a\s?fc|fc|cf|fk|losc|ssc|sk|balompie)\b/g, ' ')
         .replace(/[^a-z0-9]+/g, ' ')
         .trim();
       return TEAM_ALIASES[cleaned] || cleaned;
@@ -1076,47 +788,27 @@
       }
     }
 
-    function formatShortTime(ts) {
+    function formatUpdatedStamp(iso) {
+      if (!iso) return '';
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
       try {
-        return new Date(ts).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' });
+        return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'Europe/London' }) +
+          ' ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' });
       } catch (e) {
-        return new Date(ts).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+        return d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
       }
-    }
-
-    function extractApiError(json) {
-      if (!json || !json.errors) return null;
-      if (Array.isArray(json.errors)) return json.errors.length ? json.errors.join('; ') : null;
-      var vals = Object.keys(json.errors).map(function (k) { return json.errors[k]; }).filter(Boolean);
-      return vals.length ? vals.join('; ') : null;
     }
 
     var savedCats = safeLsGet(LS_KEYS.categories);
     var remoteCategories = (savedCats && savedCats.categories) ? savedCats.categories : {};
-    var remoteCategoriesUpdatedAt = (savedCats && savedCats.updatedAt) ? savedCats.updatedAt : null;
-    var matchDetailsCache = safeLsGet(LS_KEYS.matchDetails) || {};
+    var savedLiveData = safeLsGet(LS_KEYS.liveData);
 
     var PREM_STANDINGS_2627 = [
-      { pos: 1, n: 'Manchester City', logo: 'https://crests.football-data.org/65.png', p: 3, w: 3, d: 0, l: 0, gd: 5, pts: 9 },
-      { pos: 2, n: 'Arsenal', logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/4us2nCgl6kgZc0t3hpW75Q_500x500.png', p: 3, w: 3, d: 0, l: 0, gd: 5, pts: 9 },
-      { pos: 3, n: 'Liverpool', logo: 'https://crests.football-data.org/64.png', p: 3, w: 2, d: 1, l: 0, gd: 3, pts: 7 },
-      { pos: 4, n: 'Chelsea', logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/fhBITrIlbQxhVB6IjxUO6Q_500x500.png', p: 3, w: 2, d: 0, l: 1, gd: 2, pts: 6 },
-      { pos: 5, n: 'Aston Villa', logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/uyNNelfnFvCEnsLrUL-j2Q_500x500.png', p: 3, w: 1, d: 1, l: 1, gd: 0, pts: 4 },
-      { pos: 6, n: 'Manchester United', logo: 'https://crests.football-data.org/66.png', p: 3, w: 1, d: 1, l: 1, gd: 0, pts: 4 },
-      { pos: 7, n: 'Newcastle United', logo: 'https://crests.football-data.org/67.png', p: 3, w: 1, d: 1, l: 1, gd: 0, pts: 4 },
-      { pos: 8, n: 'Tottenham Hotspur', logo: 'https://crests.football-data.org/73.png', p: 3, w: 1, d: 0, l: 2, gd: -1, pts: 3 },
-      { pos: 9, n: 'Brighton & Hove Albion', logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/EKIe0e-ZIphOcfQAwsuEEQ_500x500.png', p: 3, w: 1, d: 0, l: 2, gd: -1, pts: 3 },
-      { pos: 10, n: 'Brentford', logo: 'https://crests.football-data.org/402.png', p: 3, w: 0, d: 3, l: 0, gd: 0, pts: 3 },
-      { pos: 11, n: 'Fulham', logo: 'https://crests.football-data.org/63.png', p: 3, w: 0, d: 3, l: 0, gd: 0, pts: 3 },
-      { pos: 12, n: 'Crystal Palace', logo: 'https://crests.football-data.org/354.png', p: 3, w: 0, d: 2, l: 1, gd: -1, pts: 2 },
-      { pos: 13, n: 'Bournemouth', logo: 'https://crests.football-data.org/1044.png', p: 3, w: 0, d: 2, l: 1, gd: -1, pts: 2 },
-      { pos: 14, n: 'Everton', logo: 'https://crests.football-data.org/62.png', p: 3, w: 0, d: 2, l: 1, gd: -1, pts: 2 },
-      { pos: 15, n: 'Nottingham Forest', logo: 'https://crests.football-data.org/351.png', p: 3, w: 0, d: 2, l: 1, gd: -1, pts: 2 },
-      { pos: 16, n: 'Leeds United', logo: 'https://crests.football-data.org/341.png', p: 3, w: 0, d: 2, l: 1, gd: -1, pts: 2 },
-      { pos: 17, n: 'Ipswich Town', logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/56vquJBk5U16Dng7txLXCw_500x500.png', p: 3, w: 0, d: 1, l: 2, gd: -2, pts: 1 },
-      { pos: 18, n: 'Sunderland', logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/CQFeTfHrtxqgr3VKWtTwfA_500x500.png', p: 3, w: 0, d: 1, l: 2, gd: -2, pts: 1 },
-      { pos: 19, n: 'Coventry City', logo: 'https://crests.football-data.org/1076.png', p: 3, w: 0, d: 0, l: 3, gd: -5, pts: 0 },
-      { pos: 20, n: 'Hull City', logo: 'https://crests.football-data.org/322.png', p: 3, w: 0, d: 0, l: 3, gd: -5, pts: 0 }
+      { pos: 1, id: 65, n: 'Manchester City', logo: 'https://crests.football-data.org/65.png', p: 3, w: 3, d: 0, l: 0, gd: 5, pts: 9 },
+      { pos: 2, id: 57, n: 'Arsenal', logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/4us2nCgl6kgZc0t3hpW75Q_500x500.png', p: 3, w: 3, d: 0, l: 0, gd: 5, pts: 9 },
+      { pos: 3, id: 64, n: 'Liverpool', logo: 'https://crests.football-data.org/64.png', p: 3, w: 2, d: 1, l: 0, gd: 3, pts: 7 },
+      { pos: 4, id: 61, n: 'Chelsea', logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/fhBITrIlbQxhVB6IjxUO6Q_500x500.png', p: 3, w: 2, d: 0, l: 1, gd: 2, pts: 6 }
     ];
 
     var currentView = 'grid';
@@ -1124,38 +816,36 @@
     var isRefreshing = false;
     var toastTimer = null;
     var fbDocRef = null;
-    var fbDetailsDocRef = null;
     var fbSetDoc = null;
     var activeModalMatchId = null;
-    var activeRatingTeam = 'ars';
 
-    // Seed schedule — no hardcoded player ratings, team stats, or stale lineups
+    // Fallback seed schedule (auto-updated for PL & UCL once live-data.json is generated)
     function getMasterSchedule() {
       return [
         { id: 'pl_0', comp: 'Premier League', cat: 'C', vs: 'Coventry City', venue: 'H', status: 'played', score: 'Arsenal 3 - 0 Coventry City', kickoffTimestamp: new Date('2026-08-21T20:00:00+01:00').getTime(), logo: 'https://crests.football-data.org/1076.png', date: 'Fri 21 Aug 2026', time: '20:00 BST', claimedBy: null, h2h: [{ date: '21 Aug 2026', comp: 'Premier League', score: 'Arsenal 3-0 Coventry', result: 'Win' }] },
         { id: 'pl_0_away', comp: 'Premier League', cat: 'N/A', vs: 'Aston Villa', venue: 'A', status: 'played', score: 'Aston Villa 0 - 1 Arsenal', kickoffTimestamp: new Date('2026-08-31T20:00:00+01:00').getTime(), logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/uyNNelfnFvCEnsLrUL-j2Q_500x500.png', date: 'Mon 31 Aug 2026', time: '20:00 BST', claimedBy: null, h2h: [{ date: '31 Aug 2026', comp: 'Premier League', score: 'Aston Villa 0-1 Arsenal', result: 'Win' }] },
         { id: 'pl_1', comp: 'Premier League', cat: 'A', vs: 'Chelsea', venue: 'H', status: 'played', score: 'Arsenal 2 - 1 Chelsea', kickoffTimestamp: new Date('2026-09-06T16:30:00+01:00').getTime(), logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/fhBITrIlbQxhVB6IjxUO6Q_500x500.png', date: 'Sun 06 Sep 2026', time: '16:30 BST', claimedBy: null, h2h: [{ date: '06 Sep 2026', comp: 'Premier League', score: 'Arsenal 2-1 Chelsea', result: 'Win' }] },
-        { id: 'ucl_1', comp: 'UEFA Champions League', cat: 'N/A', vs: 'SSC Napoli', venue: 'A', status: 'upcoming', kickoffTimestamp: new Date('2026-09-09T20:00:00+01:00').getTime(), logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/ueX_32AIja-hLmJSHpUuFg_500x500.png', date: 'Wed 09 Sep 2026', time: '20:00 BST', claimedBy: null, h2h: [{ date: '18 Apr 2019', comp: 'Europa League', score: 'Napoli 0-1 Arsenal', result: 'Win' }] },
-        { id: 'pl_away_sun', comp: 'Premier League', cat: 'N/A', vs: 'Sunderland', venue: 'A', status: 'upcoming', kickoffTimestamp: new Date('2026-09-12T20:00:00+01:00').getTime(), logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/CQFeTfHrtxqgr3VKWtTwfA_500x500.png', date: 'Sat 12 Sep 2026', time: '20:00 BST', claimedBy: null, h2h: [{ date: '21 Dec 2021', comp: 'EFL Cup', score: 'Arsenal 5-1 Sunderland', result: 'Win' }] },
-        { id: 'efl_ipswich', comp: 'EFL Cup Round 3', cat: 'N/A', vs: 'Ipswich Town', venue: 'A', status: 'upcoming', kickoffTimestamp: new Date('2026-09-15T20:00:00+01:00').getTime(), logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/56vquJBk5U16Dng7txLXCw_500x500.png', date: 'Tue 15 Sep 2026', time: '20:00 BST', claimedBy: null, h2h: [{ date: '27 Dec 2024', comp: 'Premier League', score: 'Arsenal 1-0 Ipswich', result: 'Win' }] },
-        { id: 'pl_3', comp: 'Premier League', cat: 'B', vs: 'Leeds United', venue: 'H', status: 'upcoming', kickoffTimestamp: new Date('2026-10-10T12:30:00+01:00').getTime(), logo: 'https://crests.football-data.org/341.png', date: 'Sat 10 Oct 2026', time: '12:30 BST', claimedBy: null, h2h: [{ date: '31 Jan 2026', comp: 'Premier League', score: 'Leeds 0-4 Arsenal', result: 'Win' }] },
-        { id: 'ucl_2', comp: 'UEFA Champions League', cat: 'B', vs: 'LOSC Lille', venue: 'H', status: 'upcoming', kickoffTimestamp: new Date('2026-10-13T20:00:00+01:00').getTime(), logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/D2AQe8qoyPIP4K8MzLvwuA_500x500.png', date: 'Tue 13 Oct 2026', time: '20:00 BST', claimedBy: null, h2h: [{ date: '15 Aug 2026', comp: 'Club Friendly', score: 'Arsenal 3-1 Lille', result: 'Win' }] },
-        { id: 'ucl_3', comp: 'UEFA Champions League', cat: 'N/A', vs: 'FC Bayern Munich', venue: 'A', status: 'upcoming', kickoffTimestamp: new Date('2026-10-21T20:00:00+01:00').getTime(), logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/-_cmntP5q_pHL7g5LfkRiw_500x500.png', date: 'Wed 21 Oct 2026', time: '20:00 BST', claimedBy: null, h2h: [{ date: '17 Apr 2024', comp: 'Champions League', score: 'Bayern 1-0 Arsenal', result: 'Loss' }] },
-        { id: 'pl_4', comp: 'Premier League', cat: 'B', vs: 'Everton', venue: 'H', status: 'upcoming', kickoffTimestamp: new Date('2026-10-24T15:00:00+01:00').getTime(), logo: 'https://crests.football-data.org/62.png', date: 'Sat 24 Oct 2026', time: '15:00 BST', claimedBy: null, h2h: [{ date: '19 May 2024', comp: 'Premier League', score: 'Arsenal 2-1 Everton', result: 'Win' }] },
-        { id: 'ucl_4', comp: 'UEFA Champions League', cat: 'N/A', vs: 'SK Slavia Prague', venue: 'A', status: 'upcoming', kickoffTimestamp: new Date('2026-11-04T20:00:00Z').getTime(), logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/gfoznySB_HVFREKTmomtlg_500x500.png', date: 'Wed 04 Nov 2026', time: '20:00 GMT', claimedBy: null, h2h: [{ date: '15 Apr 2021', comp: 'Europa League', score: 'Slavia Prague 0-4 Arsenal', result: 'Win' }] },
-        { id: 'pl_5', comp: 'Premier League', cat: 'C', vs: 'Hull City', venue: 'H', status: 'upcoming', kickoffTimestamp: new Date('2026-11-07T15:00:00Z').getTime(), logo: 'https://crests.football-data.org/322.png', date: 'Sat 07 Nov 2026', time: '15:00 GMT', claimedBy: null, h2h: [{ date: '11 Feb 2017', comp: 'Premier League', score: 'Arsenal 2-0 Hull', result: 'Win' }] },
-        { id: 'ucl_5', comp: 'UEFA Champions League', cat: 'B', vs: 'Borussia Dortmund', venue: 'H', status: 'upcoming', kickoffTimestamp: new Date('2026-11-24T20:00:00Z').getTime(), logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/FZnTSH2rbHFos4BnlWAItw_500x500.png', date: 'Tue 24 Nov 2026', time: '20:00 GMT', claimedBy: null, h2h: [{ date: '26 Nov 2014', comp: 'Champions League', score: 'Arsenal 2-0 Dortmund', result: 'Win' }] },
-        { id: 'pl_6', comp: 'Premier League', cat: 'A', vs: 'Manchester City', venue: 'H', status: 'upcoming', kickoffTimestamp: new Date('2026-11-28T17:30:00Z').getTime(), logo: 'https://crests.football-data.org/65.png', date: 'Sat 28 Nov 2026', time: '17:30 GMT', claimedBy: null, h2h: [{ date: '16 Aug 2026', comp: 'Community Shield', score: 'Arsenal 3-0 Man City', result: 'Win' }] },
-        { id: 'ucl_6', comp: 'UEFA Champions League', cat: 'A', vs: 'Real Madrid', venue: 'H', status: 'upcoming', kickoffTimestamp: new Date('2026-12-09T20:00:00Z').getTime(), logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/Th4fAVAZeCJWRcKoLW7koA_500x500.png', date: 'Wed 09 Dec 2026', time: '20:00 GMT', claimedBy: null, h2h: [{ date: '24 Jul 2019', comp: 'Int Champions Cup', score: 'Real Madrid 2-2 Arsenal', result: 'Draw' }] },
-        { id: 'pl_7', comp: 'Premier League', cat: 'B', vs: 'Bournemouth', venue: 'H', status: 'upcoming', kickoffTimestamp: new Date('2026-12-12T15:00:00Z').getTime(), logo: 'https://crests.football-data.org/1044.png', date: 'Sat 12 Dec 2026', time: '15:00 GMT', claimedBy: null, h2h: [{ date: '04 May 2024', comp: 'Premier League', score: 'Arsenal 3-0 Bournemouth', result: 'Win' }] },
-        { id: 'pl_8', comp: 'Premier League', cat: 'A', vs: 'Manchester United', venue: 'H', status: 'upcoming', kickoffTimestamp: new Date('2026-12-19T12:30:00Z').getTime(), logo: 'https://crests.football-data.org/66.png', date: 'Sat 19 Dec 2026', time: '12:30 GMT', claimedBy: null, h2h: [{ date: '12 May 2024', comp: 'Premier League', score: 'Man Utd 0-1 Arsenal', result: 'Win' }] },
+        { id: 'ucl_1', comp: 'UEFA Champions League', cat: 'N/A', vs: 'SSC Napoli', venue: 'A', status: 'played', score: 'SSC Napoli 0 - 1 Arsenal', kickoffTimestamp: new Date('2026-09-09T20:00:00+01:00').getTime(), logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/ueX_32AIja-hLmJSHpUuFg_500x500.png', date: 'Wed 09 Sep 2026', time: '20:00 BST', claimedBy: null, h2h: [{ date: '18 Apr 2019', comp: 'Europa League', score: 'Napoli 0-1 Arsenal', result: 'Win' }] },
+        { id: 'pl_away_sun', comp: 'Premier League', cat: 'N/A', vs: 'Sunderland', venue: 'A', status: 'played', score: 'Sunderland 0 - 2 Arsenal', kickoffTimestamp: new Date('2026-09-12T20:00:00+01:00').getTime(), logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/CQFeTfHrtxqgr3VKWtTwfA_500x500.png', date: 'Sat 12 Sep 2026', time: '20:00 BST', claimedBy: null, h2h: [{ date: '21 Dec 2021', comp: 'EFL Cup', score: 'Arsenal 5-1 Sunderland', result: 'Win' }] },
+        { id: 'efl_ipswich', comp: 'EFL Cup Round 3', cat: 'N/A', vs: 'Ipswich Town', venue: 'A', status: 'played', score: 'Ipswich Town 2 - 4 Arsenal', kickoffTimestamp: new Date('2026-09-15T20:00:00+01:00').getTime(), logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/56vquJBk5U16Dng7txLXCw_500x500.png', date: 'Tue 15 Sep 2026', time: '20:00 BST', claimedBy: null, h2h: [{ date: '27 Dec 2024', comp: 'Premier League', score: 'Arsenal 1-0 Ipswich', result: 'Win' }] },
+        { id: 'pl_3', comp: 'Premier League', cat: 'B', vs: 'Leeds United', venue: 'H', status: 'played', score: 'Arsenal 2 - 1 Leeds United', kickoffTimestamp: new Date('2026-10-10T12:30:00+01:00').getTime(), logo: 'https://crests.football-data.org/341.png', date: 'Sat 10 Oct 2026', time: '12:30 BST', claimedBy: null, h2h: [{ date: '31 Jan 2026', comp: 'Premier League', score: 'Leeds 0-4 Arsenal', result: 'Win' }] },
+        { id: 'ucl_2', comp: 'UEFA Champions League', cat: 'B', vs: 'LOSC Lille', venue: 'H', status: 'played', score: 'Arsenal 3 - 0 LOSC Lille', kickoffTimestamp: new Date('2026-10-13T20:00:00+01:00').getTime(), logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/D2AQe8qoyPIP4K8MzLvwuA_500x500.png', date: 'Tue 13 Oct 2026', time: '20:00 BST', claimedBy: null, h2h: [{ date: '15 Aug 2026', comp: 'Club Friendly', score: 'Arsenal 3-1 Lille', result: 'Win' }] },
+        { id: 'ucl_3', comp: 'UEFA Champions League', cat: 'N/A', vs: 'FC Bayern Munich', venue: 'A', status: 'played', score: 'FC Bayern Munich 2 - 2 Arsenal', kickoffTimestamp: new Date('2026-10-21T20:00:00+01:00').getTime(), logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/-_cmntP5q_pHL7g5LfkRiw_500x500.png', date: 'Wed 21 Oct 2026', time: '20:00 BST', claimedBy: null, h2h: [{ date: '17 Apr 2024', comp: 'Champions League', score: 'Bayern 1-0 Arsenal', result: 'Loss' }] },
+        { id: 'pl_4', comp: 'Premier League', cat: 'B', vs: 'Everton', venue: 'H', status: 'played', score: 'Arsenal 2 - 0 Everton', kickoffTimestamp: new Date('2026-10-24T15:00:00+01:00').getTime(), logo: 'https://crests.football-data.org/62.png', date: 'Sat 24 Oct 2026', time: '15:00 BST', claimedBy: null, h2h: [{ date: '19 May 2024', comp: 'Premier League', score: 'Arsenal 2-1 Everton', result: 'Win' }] },
+        { id: 'ucl_4', comp: 'UEFA Champions League', cat: 'N/A', vs: 'SK Slavia Prague', venue: 'A', status: 'played', score: 'SK Slavia Prague 1 - 2 Arsenal', kickoffTimestamp: new Date('2026-11-04T20:00:00Z').getTime(), logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/gfoznySB_HVFREKTmomtlg_500x500.png', date: 'Wed 04 Nov 2026', time: '20:00 GMT', claimedBy: null, h2h: [{ date: '15 Apr 2021', comp: 'Europa League', score: 'Slavia Prague 0-4 Arsenal', result: 'Win' }] },
+        { id: 'pl_5', comp: 'Premier League', cat: 'C', vs: 'Hull City', venue: 'H', status: 'played', score: 'Arsenal 1 - 0 Hull City', kickoffTimestamp: new Date('2026-11-07T15:00:00Z').getTime(), logo: 'https://crests.football-data.org/322.png', date: 'Sat 07 Nov 2026', time: '15:00 GMT', claimedBy: null, h2h: [{ date: '11 Feb 2017', comp: 'Premier League', score: 'Arsenal 2-0 Hull', result: 'Win' }] },
+        { id: 'ucl_5', comp: 'UEFA Champions League', cat: 'B', vs: 'Borussia Dortmund', venue: 'H', status: 'played', score: 'Arsenal 1 - 1 Borussia Dortmund', kickoffTimestamp: new Date('2026-11-24T20:00:00Z').getTime(), logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/FZnTSH2rbHFos4BnlWAItw_500x500.png', date: 'Tue 24 Nov 2026', time: '20:00 GMT', claimedBy: null, h2h: [{ date: '26 Nov 2014', comp: 'Champions League', score: 'Arsenal 2-0 Dortmund', result: 'Win' }] },
+        { id: 'pl_6', comp: 'Premier League', cat: 'A', vs: 'Manchester City', venue: 'H', status: 'played', score: 'Arsenal 2 - 2 Manchester City', kickoffTimestamp: new Date('2026-11-29T16:30:00Z').getTime(), logo: 'https://crests.football-data.org/65.png', date: 'Sun 29 Nov 2026', time: '16:30 GMT', claimedBy: null, h2h: [{ date: '16 Aug 2026', comp: 'Community Shield', score: 'Arsenal 3-0 Man City', result: 'Win' }] },
+        { id: 'ucl_6', comp: 'UEFA Champions League', cat: 'A', vs: 'Real Madrid', venue: 'H', status: 'played', score: 'Arsenal 2 - 4 Real Madrid', kickoffTimestamp: new Date('2026-12-09T20:00:00Z').getTime(), logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/Th4fAVAZeCJWRcKoLW7koA_500x500.png', date: 'Wed 09 Dec 2026', time: '20:00 GMT', claimedBy: null, h2h: [{ date: '24 Jul 2019', comp: 'Int Champions Cup', score: 'Real Madrid 2-2 Arsenal', result: 'Draw' }] },
+        { id: 'pl_7', comp: 'Premier League', cat: 'B', vs: 'AFC Bournemouth', venue: 'H', status: 'played', score: 'Arsenal 4 - 1 AFC Bournemouth', kickoffTimestamp: new Date('2026-12-13T14:00:00Z').getTime(), logo: 'https://crests.football-data.org/1044.png', date: 'Sun 13 Dec 2026', time: '14:00 GMT', claimedBy: null, h2h: [{ date: '04 May 2024', comp: 'Premier League', score: 'Arsenal 3-0 Bournemouth', result: 'Win' }] },
+        { id: 'pl_8', comp: 'Premier League', cat: 'A', vs: 'Manchester United', venue: 'H', status: 'played', score: 'Arsenal 3 - 2 Manchester United', kickoffTimestamp: new Date('2026-12-20T16:30:00Z').getTime(), logo: 'https://crests.football-data.org/66.png', date: 'Sun 20 Dec 2026', time: '16:30 GMT', claimedBy: null, h2h: [{ date: '12 May 2024', comp: 'Premier League', score: 'Man Utd 0-1 Arsenal', result: 'Win' }] },
         { id: 'pl_9', comp: 'Premier League', cat: 'C', vs: 'Ipswich Town', venue: 'H', status: 'upcoming', kickoffTimestamp: new Date('2027-01-02T15:00:00Z').getTime(), logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/56vquJBk5U16Dng7txLXCw_500x500.png', date: 'Sat 02 Jan 2027', time: '15:00 GMT', claimedBy: null, h2h: [{ date: '27 Dec 2024', comp: 'Premier League', score: 'Arsenal 1-0 Ipswich', result: 'Win' }] },
-        { id: 'pl_10', comp: 'Premier League', cat: 'B', vs: 'Brentford', venue: 'H', status: 'upcoming', kickoffTimestamp: new Date('2027-01-06T20:00:00Z').getTime(), logo: 'https://crests.football-data.org/402.png', date: 'Wed 06 Jan 2027', time: '20:00 GMT', claimedBy: null, h2h: [{ date: '09 Mar 2024', comp: 'Premier League', score: 'Arsenal 2-1 Brentford', result: 'Win' }] },
-        { id: 'ucl_7', comp: 'UEFA Champions League', cat: 'N/A', vs: 'Real Betis', venue: 'A', status: 'upcoming', kickoffTimestamp: new Date('2027-01-20T20:00:00Z').getTime(), logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/XDClkrMKtkm3UTP2YKN6oQ_500x500.png', date: 'Wed 20 Jan 2027', time: '20:00 GMT', claimedBy: null, h2h: [{ date: '01 Jan 2027', comp: 'UEFA Champions League', score: 'First Meeting', result: 'Draw' }] },
-        { id: 'pl_11', comp: 'Premier League', cat: 'B', vs: 'Newcastle United', venue: 'H', status: 'upcoming', kickoffTimestamp: new Date('2027-01-23T15:00:00Z').getTime(), logo: 'https://crests.football-data.org/67.png', date: 'Sat 23 Jan 2027', time: '15:00 GMT', claimedBy: null, h2h: [{ date: '24 Feb 2024', comp: 'Premier League', score: 'Arsenal 4-1 Newcastle', result: 'Win' }] },
-        { id: 'ucl_8', comp: 'UEFA Champions League', cat: 'C', vs: 'Sabah FK', venue: 'H', status: 'upcoming', kickoffTimestamp: new Date('2027-01-27T20:00:00Z').getTime(), logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/4us2nCgl6kgZc0t3hpW75Q_500x500.png', date: 'Wed 27 Jan 2027', time: '20:00 GMT', claimedBy: null, h2h: [{ date: '01 Jan 2027', comp: 'UEFA Champions League', score: 'First Meeting', result: 'Draw' }] },
-        { id: 'pl_12', comp: 'Premier League', cat: 'A', vs: 'Liverpool', venue: 'H', status: 'upcoming', kickoffTimestamp: new Date('2027-02-06T16:30:00Z').getTime(), logo: 'https://crests.football-data.org/64.png', date: 'Sat 06 Feb 2027', time: '16:30 GMT', claimedBy: null, h2h: [{ date: '04 Feb 2024', comp: 'Premier League', score: 'Arsenal 3-1 Liverpool', result: 'Win' }] },
-        { id: 'pl_13', comp: 'Premier League', cat: 'TBC', vs: 'Fulham', venue: 'H', status: 'upcoming', kickoffTimestamp: new Date('2027-02-20T15:00:00Z').getTime(), logo: 'https://crests.football-data.org/63.png', date: 'Sat 20 Feb 2027', time: '15:00 GMT', claimedBy: null, h2h: [{ date: '31 Dec 2023', comp: 'Premier League', score: 'Fulham 2-1 Arsenal', result: 'Loss' }] },
+        { id: 'pl_10', comp: 'Premier League', cat: 'B', vs: 'Brentford', venue: 'H', status: 'upcoming', kickoffTimestamp: new Date('2027-01-05T19:30:00Z').getTime(), logo: 'https://crests.football-data.org/402.png', date: 'Tue 05 Jan 2027', time: '19:30 GMT', claimedBy: null, h2h: [{ date: '09 Mar 2024', comp: 'Premier League', score: 'Arsenal 2-1 Brentford', result: 'Win' }] },
+        { id: 'ucl_7', comp: 'UEFA Champions League', cat: 'N/A', vs: 'Real Betis', venue: 'A', status: 'upcoming', kickoffTimestamp: new Date('2027-01-20T20:00:00Z').getTime(), logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/XDClkrMKtkm3UTP2YKN6oQ_500x500.png', date: 'Wed 20 Jan 2027', time: '20:00 GMT', claimedBy: null, h2h: [{ date: '20 Jan 2027', comp: 'UEFA Champions League', score: 'First Meeting', result: 'Draw' }] },
+        { id: 'pl_11', comp: 'Premier League', cat: 'B', vs: 'Newcastle United', venue: 'H', status: 'upcoming', kickoffTimestamp: new Date('2027-01-23T17:30:00Z').getTime(), logo: 'https://crests.football-data.org/67.png', date: 'Sat 23 Jan 2027', time: '17:30 GMT', claimedBy: null, h2h: [{ date: '24 Feb 2024', comp: 'Premier League', score: 'Arsenal 4-1 Newcastle', result: 'Win' }] },
+        { id: 'ucl_8', comp: 'UEFA Champions League', cat: 'C', vs: 'Sabah FK', venue: 'H', status: 'upcoming', kickoffTimestamp: new Date('2027-01-27T20:00:00Z').getTime(), logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/v6mEQSNxXxroXdqhpR3rdQ_500x500.png', date: 'Wed 27 Jan 2027', time: '20:00 GMT', claimedBy: null, h2h: [{ date: '27 Jan 2027', comp: 'UEFA Champions League', score: 'First Meeting', result: 'Draw' }] },
+        { id: 'pl_12', comp: 'Premier League', cat: 'A', vs: 'Liverpool', venue: 'H', status: 'upcoming', kickoffTimestamp: new Date('2027-02-07T16:30:00Z').getTime(), logo: 'https://crests.football-data.org/64.png', date: 'Sun 07 Feb 2027', time: '16:30 GMT', claimedBy: null, h2h: [{ date: '04 Feb 2024', comp: 'Premier League', score: 'Arsenal 3-1 Liverpool', result: 'Win' }] },
+        { id: 'pl_13', comp: 'Premier League', cat: 'TBC', vs: 'Fulham', venue: 'H', status: 'upcoming', kickoffTimestamp: new Date('2027-02-20T12:30:00Z').getTime(), logo: 'https://crests.football-data.org/63.png', date: 'Sat 20 Feb 2027', time: '12:30 GMT', claimedBy: null, h2h: [{ date: '31 Dec 2023', comp: 'Premier League', score: 'Fulham 2-1 Arsenal', result: 'Loss' }] },
         { id: 'pl_14', comp: 'Premier League', cat: 'TBC', vs: 'Crystal Palace', venue: 'H', status: 'upcoming', kickoffTimestamp: new Date('2027-03-03T20:00:00Z').getTime(), logo: 'https://crests.football-data.org/354.png', date: 'Wed 03 Mar 2027', time: '20:00 GMT', claimedBy: null, h2h: [{ date: '20 Jan 2024', comp: 'Premier League', score: 'Arsenal 5-0 Crystal Palace', result: 'Win' }] },
         { id: 'pl_15', comp: 'Premier League', cat: 'TBC', vs: 'Sunderland', venue: 'H', status: 'upcoming', kickoffTimestamp: new Date('2027-03-20T15:00:00Z').getTime(), logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/CQFeTfHrtxqgr3VKWtTwfA_500x500.png', date: 'Sat 20 Mar 2027', time: '15:00 GMT', claimedBy: null, h2h: [{ date: '21 Dec 2021', comp: 'EFL Cup', score: 'Arsenal 5-1 Sunderland', result: 'Win' }] },
         { id: 'pl_16', comp: 'Premier League', cat: 'TBC', vs: 'Aston Villa', venue: 'H', status: 'upcoming', kickoffTimestamp: new Date('2027-04-17T15:00:00+01:00').getTime(), logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/uyNNelfnFvCEnsLrUL-j2Q_500x500.png', date: 'Sat 17 Apr 2027', time: '15:00 BST', claimedBy: null, h2h: [{ date: '24 Aug 2024', comp: 'Premier League', score: 'Aston Villa 0-2 Arsenal', result: 'Win' }] },
@@ -1213,68 +903,89 @@
 
     function resolveClaim(m) {
       if (Object.prototype.hasOwnProperty.call(state.claims, m.id)) return state.claims[m.id];
-      if (m.fixtureId && Object.prototype.hasOwnProperty.call(state.claims, 'fix_' + m.fixtureId)) {
-        return state.claims['fix_' + m.fixtureId];
+      if (m.fdId && Object.prototype.hasOwnProperty.call(state.claims, 'fd_' + m.fdId)) {
+        return state.claims['fd_' + m.fdId];
       }
       return (m.claimedBy !== undefined) ? m.claimedBy : null;
     }
 
     function reapplyAllClaims() {
-      state.matches.forEach(function (m) {
-        m.claimedBy = resolveClaim(m);
-      });
+      state.matches.forEach(function (m) { m.claimedBy = resolveClaim(m); });
     }
 
-    function mergeApiFixtures(apiItems) {
+    function mapFdStatus(st) {
+      if (st === 'FINISHED') return 'played';
+      if (st === 'IN_PLAY' || st === 'PAUSED' || st === 'EXTRA_TIME' || st === 'PENALTY_SHOOTOUT') return 'live';
+      if (st === 'POSTPONED' || st === 'CANCELLED' || st === 'SUSPENDED') return 'postponed';
+      return 'upcoming';
+    }
+
+    function applyLiveDataPayload(payload) {
+      if (!payload || typeof payload !== 'object') return;
+      if (Array.isArray(payload.standings) && payload.standings.length > 0) {
+        PREM_STANDINGS_2627 = payload.standings;
+      }
+      if (!Array.isArray(payload.matches) || payload.matches.length === 0) return;
+
       var existingByKey = {};
-      var existingByFixId = {};
+      var existingByFdId = {};
       state.matches.forEach(function (m) {
         existingByKey[matchFixtureKey(m.comp, m.venue, m.vs)] = m;
-        if (m.fixtureId) existingByFixId[m.fixtureId] = m;
+        if (m.fdId) existingByFdId[m.fdId] = m;
       });
 
       var merged = [];
       var usedIds = {};
 
-      apiItems.forEach(function (item) {
-        if (!item || !item.fixture || !item.teams || !item.league) return;
-        var isHome = item.teams.home && item.teams.home.id === ARSENAL_TEAM_ID;
+      payload.matches.forEach(function (item) {
+        if (!item || !item.utcDate) return;
+        var isHome = item.homeId === ARSENAL_FD_ID || (item.homeName || '').toLowerCase().indexOf('arsenal') !== -1;
         var venue = isHome ? 'H' : 'A';
-        var opp = isHome ? item.teams.away : item.teams.home;
-        if (!opp) return;
-        var comp = item.league.name || 'Competition';
-        var st = (item.fixture.status && item.fixture.status.short) ? item.fixture.status.short : '';
-        var isPlayed = ['FT', 'AET', 'PEN'].indexOf(st) !== -1;
-        var isLive = ['1H', '2H', 'HT', 'ET', 'BT', 'P'].indexOf(st) !== -1;
-        var dateObj = new Date(item.fixture.date);
+        var oppName = isHome ? (item.awayShort || item.awayName) : (item.homeShort || item.homeName);
+        var oppFull = isHome ? (item.awayName || oppName) : (item.homeName || oppName);
+        var oppCrest = isHome ? item.awayCrest : item.homeCrest;
+        var compLabel = item.compCode === 'UCL' ? 'UEFA Champions League' : (item.comp || 'Competition');
+        var dateObj = new Date(item.utcDate);
         if (isNaN(dateObj.getTime())) return;
         var dt = formatLondonDateTime(dateObj);
+        var status = mapFdStatus(item.status);
 
-        var existing = existingByFixId[item.fixture.id] || existingByKey[matchFixtureKey(comp, venue, opp.name)];
-        var id = existing ? existing.id : ('fix_' + item.fixture.id);
+        var existing = existingByFdId[item.fdId]
+          || existingByKey[matchFixtureKey(compLabel, venue, oppFull)]
+          || existingByKey[matchFixtureKey(compLabel, venue, oppName)];
+        var id = existing ? existing.id : ('fd_' + item.fdId);
         usedIds[id] = true;
 
-        var catRes = resolveCategory(comp, opp.name, venue);
+        var catRes = resolveCategory(compLabel, oppFull, venue);
         var scoreStr = null;
-        if ((isPlayed || isLive) && item.goals && item.goals.home !== null && item.goals.away !== null) {
-          scoreStr = item.teams.home.name + ' ' + item.goals.home + ' - ' + item.goals.away + ' ' + item.teams.away.name;
+        var htStr = null;
+        if ((status === 'played' || status === 'live') && item.scoreHome !== null && item.scoreAway !== null) {
+          scoreStr = (item.homeShort || item.homeName) + ' ' + item.scoreHome + ' - ' + item.scoreAway + ' ' + (item.awayShort || item.awayName);
         } else if (existing && existing.score) {
           scoreStr = existing.score;
+        }
+        if (item.htHome !== null && item.htAway !== null) {
+          htStr = item.htHome + ' - ' + item.htAway;
         }
 
         var matchObj = {
           id: id,
-          fixtureId: item.fixture.id,
-          comp: comp,
+          fdId: item.fdId,
+          comp: compLabel,
+          matchday: item.matchday || null,
+          stage: item.stage || '',
           cat: catRes.cat,
           catSource: catRes.source,
           autoCat: catRes.autoCat,
-          vs: opp.name,
+          vs: oppName,
+          vsFull: oppFull,
           venue: venue,
-          status: isPlayed ? 'played' : (isLive ? 'live' : 'upcoming'),
+          status: status,
+          rawStatus: item.status || '',
           score: scoreStr,
+          htScore: htStr,
           kickoffTimestamp: dateObj.getTime(),
-          logo: opp.logo || (existing ? existing.logo : ''),
+          logo: oppCrest || (existing ? existing.logo : ''),
           date: dt.date,
           time: dt.time,
           claimedBy: null,
@@ -1284,6 +995,7 @@
         merged.push(matchObj);
       });
 
+      // Keep extra cup/seed games not returned by football-data.org free tier
       state.matches.forEach(function (m) {
         if (!usedIds[m.id]) merged.push(m);
       });
@@ -1293,13 +1005,8 @@
       reapplyAllClaims();
     }
 
-    var cachedStandings = safeLsGet(LS_KEYS.standings);
-    if (cachedStandings && Array.isArray(cachedStandings.data) && cachedStandings.data.length) {
-      PREM_STANDINGS_2627 = cachedStandings.data;
-    }
-    var cachedFixtures = safeLsGet(LS_KEYS.fixtures);
-    if (cachedFixtures && Array.isArray(cachedFixtures.data) && cachedFixtures.data.length) {
-      try { mergeApiFixtures(cachedFixtures.data); } catch (e) {}
+    if (savedLiveData && savedLiveData.matches) {
+      try { applyLiveDataPayload(savedLiveData); } catch (e) {}
     }
 
     function showToast(msg, type, duration) {
@@ -1311,11 +1018,12 @@
       toastTimer = setTimeout(function () { el.classList.remove('show'); }, duration || 5000);
     }
 
-    function updateSyncUI(text, isError) {
+    function updateSyncUI(text, mode) {
       var el = document.getElementById('lastSyncLabel');
       if (!el) return;
       el.textContent = text;
-      el.classList.toggle('err', !!isError);
+      el.classList.toggle('err', mode === 'err');
+      el.classList.toggle('warn', mode === 'warn');
     }
 
     function persistLocalState() {
@@ -1338,455 +1046,6 @@
       });
     }
 
-    // ---- LIVE MATCH DETAILS (lazy-loaded /fixtures?ids={fixtureId} + cache) ----
-    function hasAnyDetail(d) {
-      if (!d) return false;
-      var hasStats = Array.isArray(d.stats) && d.stats.length > 0;
-      var hasRatings = (Array.isArray(d.ratings) && d.ratings.length > 0) || (Array.isArray(d.oppRatings) && d.oppRatings.length > 0);
-      var hasArsXi = d.arsLineup && Array.isArray(d.arsLineup.xi) && d.arsLineup.xi.length > 0;
-      var hasOppXi = d.oppLineup && Array.isArray(d.oppLineup.xi) && d.oppLineup.xi.length > 0;
-      return hasStats || hasRatings || hasArsXi || hasOppXi;
-    }
-
-    function getDetailCacheStatus(match, cached) {
-      if (!cached) return 'miss';
-      var age = Date.now() - (cached.fetchedAt || 0);
-      if (cached.isFinal) {
-        if (hasAnyDetail(cached)) return 'fresh';
-        return age < DETAIL_EMPTY_TTL_MS ? 'fresh' : 'stale';
-      }
-      if (match.status === 'live') return age < DETAIL_LIVE_TTL_MS ? 'fresh' : 'stale';
-      if (match.status === 'upcoming') return age < DETAIL_UPCOMING_TTL_MS ? 'fresh' : 'stale';
-      return 'stale';
-    }
-
-    function parseApiStatistics(statsArray, oppTeamId) {
-      if (!Array.isArray(statsArray) || statsArray.length === 0) return [];
-      var afcEntry = statsArray.find(function (s) { return s && s.team && s.team.id === ARSENAL_TEAM_ID; });
-      var oppEntry = statsArray.find(function (s) { return s && s.team && s.team.id === oppTeamId; }) ||
-        statsArray.find(function (s) { return s && s.team && s.team.id !== ARSENAL_TEAM_ID; });
-      if (!afcEntry && !oppEntry) return [];
-
-      function toMap(entry) {
-        var map = {};
-        if (entry && Array.isArray(entry.statistics)) {
-          entry.statistics.forEach(function (item) {
-            if (item && item.type) {
-              map[item.type] = (item.value === null || item.value === undefined || item.value === '') ? null : item.value;
-            }
-          });
-        }
-        return map;
-      }
-
-      var afcMap = toMap(afcEntry);
-      var oppMap = toMap(oppEntry);
-
-      function fmtPass(map) {
-        var pct = map['Passes %'];
-        var acc = map['Passes accurate'];
-        var tot = map['Total passes'];
-        if (pct !== null && pct !== undefined && acc !== null && acc !== undefined && tot !== null && tot !== undefined) {
-          return String(pct) + ' (' + acc + '/' + tot + ')';
-        }
-        if (pct !== null && pct !== undefined) return String(pct);
-        if (acc !== null && acc !== undefined && tot !== null && tot !== undefined) return acc + '/' + tot;
-        return null;
-      }
-
-      var spec = [
-        { label: 'Ball Possession', keys: ['Ball Possession'] },
-        { label: 'Expected Goals (xG)', keys: ['expected_goals', 'Expected Goals'] },
-        { label: 'Total Shots', keys: ['Total Shots'] },
-        { label: 'Shots on Target', keys: ['Shots on Goal'] },
-        { label: 'Shots Inside Box', keys: ['Shots insidebox'] },
-        { label: 'Blocked Shots', keys: ['Blocked Shots'] },
-        { label: 'Pass Accuracy', custom: fmtPass },
-        { label: 'Corner Kicks', keys: ['Corner Kicks'] },
-        { label: 'Offsides', keys: ['Offsides'] },
-        { label: 'Goalkeeper Saves', keys: ['Goalkeeper Saves'] },
-        { label: 'Fouls Committed', keys: ['Fouls'] },
-        { label: 'Yellow Cards', keys: ['Yellow Cards'] },
-        { label: 'Red Cards', keys: ['Red Cards'] }
-      ];
-
-      function pick(map, def) {
-        if (def.custom) return def.custom(map);
-        for (var i = 0; i < def.keys.length; i++) {
-          var v = map[def.keys[i]];
-          if (v !== null && v !== undefined) return String(v);
-        }
-        return null;
-      }
-
-      var rows = [];
-      spec.forEach(function (def) {
-        var a = pick(afcMap, def);
-        var o = pick(oppMap, def);
-        if (a !== null || o !== null) {
-          rows.push({ label: def.label, afc: a !== null ? a : '—', opp: o !== null ? o : '—' });
-        }
-      });
-      return rows;
-    }
-
-    function parseTeamPlayers(entry) {
-      if (!entry || !Array.isArray(entry.players)) return [];
-      var list = [];
-      entry.players.forEach(function (p) {
-        if (!p || !p.player || !Array.isArray(p.statistics) || !p.statistics.length) return;
-        var st = p.statistics[0];
-        var games = st.games || {};
-        var rawRating = games.rating;
-        var numRating = (rawRating !== null && rawRating !== undefined && rawRating !== '') ? parseFloat(rawRating) : NaN;
-        if (isNaN(numRating) || numRating <= 0) return;
-
-        var goals = (st.goals && st.goals.total) ? parseInt(st.goals.total, 10) : 0;
-        var assists = (st.goals && st.goals.assists) ? parseInt(st.goals.assists, 10) : 0;
-        list.push({
-          id: p.player.id || null,
-          n: p.player.name || 'Player',
-          num: (games.number !== null && games.number !== undefined) ? games.number : null,
-          pos: games.position || '',
-          r: numRating.toFixed(1),
-          rNum: numRating,
-          sub: !!games.substitute,
-          min: games.minutes || 0,
-          goals: isNaN(goals) ? 0 : goals,
-          assists: isNaN(assists) ? 0 : assists
-        });
-      });
-
-      list.sort(function (a, b) {
-        if (b.rNum !== a.rNum) return b.rNum - a.rNum;
-        if (a.sub !== b.sub) return a.sub ? 1 : -1;
-        return b.min - a.min;
-      });
-      return list;
-    }
-
-    function buildRatingLookup(ratingsList) {
-      var byId = {};
-      var byNum = {};
-      (ratingsList || []).forEach(function (r) {
-        if (r.id !== null && r.id !== undefined) byId[String(r.id)] = r.r;
-        if (r.num !== null && r.num !== undefined) byNum[String(r.num)] = r.r;
-      });
-      return { byId: byId, byNum: byNum };
-    }
-
-    function parseTeamLineup(entry, ratingsList) {
-      if (!entry || !Array.isArray(entry.startXI) || entry.startXI.length === 0) return null;
-      var lookup = buildRatingLookup(ratingsList);
-      var posFallback = { G: 1, D: 2, M: 3, F: 4 };
-      var xi = [];
-
-      entry.startXI.forEach(function (item, idx) {
-        var p = (item && item.player) ? item.player : null;
-        if (!p) return;
-        var row = 0;
-        var col = idx + 1;
-        if (p.grid && typeof p.grid === 'string' && p.grid.indexOf(':') !== -1) {
-          var parts = p.grid.split(':');
-          var pr = parseInt(parts[0], 10);
-          var pc = parseInt(parts[1], 10);
-          if (!isNaN(pr)) row = pr;
-          if (!isNaN(pc)) col = pc;
-        }
-        if (!row) {
-          row = posFallback[String(p.pos || '').toUpperCase().charAt(0)] || 3;
-        }
-        var r = (p.id !== null && p.id !== undefined && lookup.byId[String(p.id)])
-          ? lookup.byId[String(p.id)]
-          : ((p.number !== null && p.number !== undefined && lookup.byNum[String(p.number)]) ? lookup.byNum[String(p.number)] : null);
-
-        xi.push({
-          id: p.id || null,
-          n: p.name || 'Player',
-          num: (p.number !== null && p.number !== undefined) ? p.number : '',
-          pos: p.pos || '',
-          row: row,
-          col: col,
-          r: r
-        });
-      });
-
-      return { formation: entry.formation || '', xi: xi };
-    }
-
-    function saveDetailToCloud(fixtureId, detail) {
-      if (!fbDetailsDocRef || !fbSetDoc || !detail || !detail.isFinal || !hasAnyDetail(detail)) return;
-      var payload = {};
-      payload[String(fixtureId)] = detail;
-      fbSetDoc(fbDetailsDocRef, payload, { merge: true }).catch(function () {
-        fbDetailsDocRef = null; // silently fall back to localStorage only
-      });
-    }
-
-    function ratingBadgeClass(val) {
-      var n = parseFloat(val);
-      if (n >= 8.0) return 'rating-high';
-      if (n >= 6.5) return 'rating-med';
-      return 'rating-low';
-    }
-
-    function renderFormation(lineupObj, outfieldColor, gkColor, emptyMsg) {
-      if (!lineupObj || !Array.isArray(lineupObj.xi) || lineupObj.xi.length === 0) {
-        return '<div class="pitch-empty">' + escapeHtml(emptyMsg || 'Lineup unavailable') + '</div>';
-      }
-      var grouped = {};
-      lineupObj.xi.forEach(function (p) {
-        var r = p.row || 3;
-        if (!grouped[r]) grouped[r] = [];
-        grouped[r].push(p);
-      });
-      var rowNums = Object.keys(grouped).map(function (k) { return parseInt(k, 10); }).sort(function (a, b) { return b - a; });
-
-      return rowNums.map(function (rn) {
-        var players = grouped[rn].sort(function (a, b) { return (a.col || 0) - (b.col || 0); });
-        return '<div class="pitch-row">' + players.map(function (p) {
-          var isGk = (String(p.pos || '').toUpperCase() === 'G' || rn === 1);
-          var dotColor = isGk ? gkColor : outfieldColor;
-          var ratingPill = p.r ? ('<span class="pitch-rating ' + ratingBadgeClass(p.r) + '">' + escapeHtml(p.r) + '</span>') : '';
-          return '<div class="player-node">' +
-            '<div class="player-dot-wrap"><div class="player-dot" style="background:' + dotColor + ';">' + escapeHtml(p.num) + '</div>' + ratingPill + '</div>' +
-            '<span class="player-name" title="' + escapeHtml(p.n) + '">' + escapeHtml(p.n) + '</span>' +
-          '</div>';
-        }).join('') + '</div>';
-      }).join('');
-    }
-
-    function renderModalDetails(match, mode, errMsg) {
-      var statusBar = document.getElementById('modalDetailStatus');
-      var postMatchSec = document.getElementById('modalPostMatchSection');
-      var statsWrap = document.getElementById('postMatchStatsWrap');
-      var ratingsWrap = document.getElementById('postMatchRatingsWrap');
-      var ratingTabs = document.getElementById('postMatchRatingTabs');
-      var cached = match.fixtureId ? matchDetailsCache[String(match.fixtureId)] : null;
-      var mid = safeId(match.id);
-
-      var statusText = '';
-      var statusCls = 'detail-status-bar';
-      var actionBtn = '';
-
-      if (!match.fixtureId) {
-        statusText = 'Not linked to an API-Football fixture ID yet — sync live fixtures to load stats, lineups & ratings.';
-        actionBtn = '<button class="btn btn-sync btn-sm" onclick="triggerSyncFromModal(\'' + mid + '\')">🔄 Sync Fixtures</button>';
-      } else if (mode === 'loading') {
-        statusCls += ' loading';
-        statusText = 'Loading live stats, lineups & player ratings from API-Football...';
-      } else if (mode === 'error') {
-        statusCls += ' err';
-        statusText = 'Could not load live match data: ' + errMsg;
-        actionBtn = '<button class="btn btn-sync btn-sm" onclick="loadMatchDetails(\'' + mid + '\', true)">Retry</button>';
-      } else if (mode === 'upcoming-far') {
-        statusText = 'Match has not kicked off yet. Lineups typically appear 30–60 min before kickoff; ratings follow after kickoff.';
-        actionBtn = '<button class="btn btn-sync btn-sm" onclick="loadMatchDetails(\'' + mid + '\', true)">Check API Anyway</button>';
-      } else if (cached) {
-        var stamp = formatShortTime(cached.fetchedAt || Date.now());
-        if (cached.isFinal && hasAnyDetail(cached)) {
-          statusText = 'Cached final match data (fetched ' + stamp + ') • 1 API call used';
-        } else if (cached.isFinal) {
-          statusText = 'Checked ' + stamp + ' — API-Football returned no stats or ratings for this fixture.';
-        } else {
-          statusText = 'Updated ' + stamp + ' from API-Football';
-        }
-        actionBtn = '<button class="btn btn-sync btn-sm" onclick="loadMatchDetails(\'' + mid + '\', true)">↻ Reload</button>';
-      } else {
-        statusText = 'Ready to load live match data from API-Football.';
-        actionBtn = '<button class="btn btn-sync btn-sm" onclick="loadMatchDetails(\'' + mid + '\', true)">↻ Load Live Data</button>';
-      }
-
-      statusBar.className = statusCls;
-      statusBar.innerHTML = '<span>' + escapeHtml(statusText) + '</span>' + actionBtn;
-
-      var effectiveScore = (cached && cached.score) ? cached.score : match.score;
-      var showPostBox = (match.status === 'played' || match.status === 'live' || hasAnyDetail(cached));
-
-      if (showPostBox && (match.status === 'played' || match.status === 'live' || (cached && (cached.stats.length || cached.ratings.length || cached.oppRatings.length)))) {
-        postMatchSec.style.display = 'flex';
-        var labelPrefix = match.status === 'live' ? '🔴 LIVE: ' : (match.status === 'played' ? 'Final: ' : 'Match Data: ');
-        document.getElementById('postMatchScore').textContent = effectiveScore ? (labelPrefix + effectiveScore) : (match.status === 'live' ? '🔴 In Play' : 'Match Summary');
-        document.getElementById('postMatchBadge').textContent = cached ? (cached.isFinal ? 'Official API Data' : 'Live API Data') : (mode === 'loading' ? 'Loading...' : 'Pending Sync');
-
-        if (cached && Array.isArray(cached.stats) && cached.stats.length > 0) {
-          statsWrap.innerHTML = '<table class="stats-table-full">' + cached.stats.map(function (s) {
-            return '<tr><td class="val-afc">' + escapeHtml(s.afc) + '</td><td class="center-lbl">' + escapeHtml(s.label) + '</td><td class="val-opp">' + escapeHtml(s.opp) + '</td></tr>';
-          }).join('') + '</table>';
-        } else if (mode === 'loading') {
-          statsWrap.innerHTML = '<div class="detail-empty">Loading match statistics...</div>';
-        } else {
-          statsWrap.innerHTML = '<div class="detail-empty">Match statistics unavailable from API-Football for this fixture.</div>';
-        }
-
-        var arsRatings = (cached && Array.isArray(cached.ratings)) ? cached.ratings : [];
-        var oppRatings = (cached && Array.isArray(cached.oppRatings)) ? cached.oppRatings : [];
-
-        if (arsRatings.length > 0 || oppRatings.length > 0) {
-          ratingTabs.style.display = 'inline-flex';
-          if (activeRatingTeam === 'opp' && oppRatings.length === 0) activeRatingTeam = 'ars';
-          if (activeRatingTeam === 'ars' && arsRatings.length === 0) activeRatingTeam = 'opp';
-
-          ratingTabs.innerHTML =
-            '<button class="rating-tab ' + (activeRatingTeam === 'ars' ? 'active' : '') + '" onclick="setRatingTab(\'ars\')">Arsenal (' + arsRatings.length + ')</button>' +
-            '<button class="rating-tab ' + (activeRatingTeam === 'opp' ? 'active' : '') + '" onclick="setRatingTab(\'opp\')">' + escapeHtml(match.vs) + ' (' + oppRatings.length + ')</button>';
-
-          var listToShow = activeRatingTeam === 'opp' ? oppRatings : arsRatings;
-          var topVal = listToShow.length ? listToShow[0].rNum : -1;
-
-          ratingsWrap.innerHTML = listToShow.map(function (r) {
-            var isTop = (match.status === 'played' && r.rNum === topVal && listToShow.length >= 5);
-            var goalStr = r.goals > 0 ? (' ' + '⚽'.repeat(Math.min(r.goals, 4))) : '';
-            var subTag = r.sub ? '<span class="rating-sub-tag">sub</span>' : '';
-            return '<div class="rating-chip">' +
-              '<span style="font-weight:600;">' + (isTop ? '★ ' : '') + escapeHtml(r.n) + goalStr + '</span>' +
-              subTag +
-              '<span class="rating-badge ' + ratingBadgeClass(r.r) + '">' + escapeHtml(r.r) + '</span>' +
-            '</div>';
-          }).join('');
-        } else {
-          ratingTabs.style.display = 'none';
-          ratingsWrap.innerHTML = '<div class="detail-empty">' +
-            (mode === 'loading' ? 'Loading player ratings...' : 'Player ratings unavailable from API-Football for this fixture.') +
-          '</div>';
-        }
-      } else {
-        postMatchSec.style.display = 'none';
-      }
-
-      var arsLineup = cached ? cached.arsLineup : null;
-      var oppLineup = cached ? cached.oppLineup : null;
-      document.getElementById('modalArsenalFormationHeader').textContent = '🔴 Arsenal' + (arsLineup && arsLineup.formation ? (' (' + arsLineup.formation + ')') : '');
-      document.getElementById('modalOpponentHeader').textContent = '🔵 ' + match.vs + (oppLineup && oppLineup.formation ? (' (' + oppLineup.formation + ')') : '');
-
-      var emptyLineupMsg = (mode === 'loading')
-        ? 'Loading lineup...'
-        : (match.status === 'upcoming'
-          ? 'Lineups typically appear 30–60 min before kickoff'
-          : (!match.fixtureId ? 'Sync live fixtures to load lineups' : 'Lineup unavailable from API-Football'));
-
-      document.getElementById('modalArsenalLineup').innerHTML = renderFormation(arsLineup, '#db0007', '#023474', emptyLineupMsg);
-      document.getElementById('modalOpponentLineup').innerHTML = renderFormation(oppLineup, '#2563eb', '#059669', emptyLineupMsg);
-    }
-
-    function setRatingTab(team) {
-      activeRatingTeam = team === 'opp' ? 'opp' : 'ars';
-      if (!activeModalMatchId) return;
-      var match = state.matches.find(function (x) { return x.id === activeModalMatchId; });
-      if (match) renderModalDetails(match, null, null);
-    }
-
-    async function loadMatchDetails(matchId, force) {
-      var match = state.matches.find(function (x) { return x.id === matchId; });
-      if (!match) return;
-      if (!match.fixtureId) {
-        renderModalDetails(match, null, null);
-        return;
-      }
-
-      var cached = matchDetailsCache[String(match.fixtureId)];
-      var cacheStatus = getDetailCacheStatus(match, cached);
-
-      if (!force && cacheStatus === 'fresh') {
-        renderModalDetails(match, null, null);
-        return;
-      }
-
-      // Avoid burning API quota automatically for upcoming matches well before lineups release
-      if (!force && match.status === 'upcoming' && (match.kickoffTimestamp - Date.now() > UPCOMING_AUTOFETCH_WINDOW_MS)) {
-        renderModalDetails(match, 'upcoming-far', null);
-        return;
-      }
-
-      renderModalDetails(match, 'loading', null);
-
-      try {
-        var res = await fetch('https://v3.football.api-sports.io/fixtures?ids=' + encodeURIComponent(match.fixtureId), {
-          headers: { 'x-apisports-key': API_FOOTBALL_KEY },
-          cache: force ? 'no-store' : 'default'
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        var json = await res.json();
-        var apiErr = extractApiError(json);
-        if (apiErr) throw new Error(apiErr);
-
-        var item = (json.response && json.response[0]) ? json.response[0] : null;
-        if (!item) throw new Error('Fixture not found in API response');
-
-        var isHome = item.teams && item.teams.home && item.teams.home.id === ARSENAL_TEAM_ID;
-        var oppTeam = (item.teams && (isHome ? item.teams.away : item.teams.home)) || null;
-        var oppTeamId = oppTeam ? oppTeam.id : null;
-        var st = (item.fixture && item.fixture.status && item.fixture.status.short) ? item.fixture.status.short : '';
-        var isPlayed = ['FT', 'AET', 'PEN'].indexOf(st) !== -1;
-        var isLive = ['1H', '2H', 'HT', 'ET', 'BT', 'P'].indexOf(st) !== -1;
-
-        var scoreStr = match.score || null;
-        if ((isPlayed || isLive) && item.goals && item.goals.home !== null && item.goals.away !== null && item.teams && item.teams.home && item.teams.away) {
-          scoreStr = item.teams.home.name + ' ' + item.goals.home + ' - ' + item.goals.away + ' ' + item.teams.away.name;
-        }
-
-        var playersArr = Array.isArray(item.players) ? item.players : [];
-        var afcPlayersEntry = playersArr.find(function (p) { return p && p.team && p.team.id === ARSENAL_TEAM_ID; });
-        var oppPlayersEntry = playersArr.find(function (p) { return p && p.team && p.team.id === oppTeamId; }) ||
-          playersArr.find(function (p) { return p && p.team && p.team.id !== ARSENAL_TEAM_ID; });
-
-        var ratings = parseTeamPlayers(afcPlayersEntry);
-        var oppRatings = parseTeamPlayers(oppPlayersEntry);
-        var stats = parseApiStatistics(item.statistics, oppTeamId);
-
-        var lineupsArr = Array.isArray(item.lineups) ? item.lineups : [];
-        var afcLineupEntry = lineupsArr.find(function (l) { return l && l.team && l.team.id === ARSENAL_TEAM_ID; });
-        var oppLineupEntry = lineupsArr.find(function (l) { return l && l.team && l.team.id === oppTeamId; }) ||
-          lineupsArr.find(function (l) { return l && l.team && l.team.id !== ARSENAL_TEAM_ID; });
-
-        var arsLineup = parseTeamLineup(afcLineupEntry, ratings);
-        var oppLineup = parseTeamLineup(oppLineupEntry, oppRatings);
-
-        var detail = {
-          fixtureId: match.fixtureId,
-          fetchedAt: Date.now(),
-          isFinal: isPlayed,
-          statusShort: st,
-          score: scoreStr,
-          stats: stats,
-          ratings: ratings,
-          oppRatings: oppRatings,
-          arsLineup: arsLineup,
-          oppLineup: oppLineup
-        };
-
-        matchDetailsCache[String(match.fixtureId)] = detail;
-        safeLsSet(LS_KEYS.matchDetails, matchDetailsCache);
-        saveDetailToCloud(match.fixtureId, detail);
-
-        var newStatus = isPlayed ? 'played' : (isLive ? 'live' : match.status);
-        var cardChanged = (match.status !== newStatus || match.score !== scoreStr);
-        match.status = newStatus;
-        if (scoreStr) match.score = scoreStr;
-        if (cardChanged) renderMatches();
-
-        if (activeModalMatchId === match.id) {
-          renderModalDetails(match, null, null);
-        }
-      } catch (err) {
-        if (activeModalMatchId === match.id) {
-          renderModalDetails(match, 'error', err && err.message ? err.message : String(err));
-        }
-      }
-    }
-
-    function triggerSyncFromModal(matchId) {
-      refreshAllData({ force: true, silent: false }).then(function () {
-        if (!activeModalMatchId) return;
-        var updated = state.matches.find(function (x) { return x.id === activeModalMatchId || x.id === matchId; });
-        if (updated) {
-          activeModalMatchId = updated.id;
-          if (updated.fixtureId) loadMatchDetails(updated.id, false);
-          else renderModalDetails(updated, null, null);
-        }
-      });
-    }
-
     async function initCloudSync() {
       try {
         var fbAppMod = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js");
@@ -1794,7 +1053,6 @@
         var fbApp = fbAppMod.initializeApp(firebaseConfig);
         var db = fbFsMod.getFirestore(fbApp);
         fbDocRef = fbFsMod.doc(db, "app_state", "season_2026_2027");
-        fbDetailsDocRef = fbFsMod.doc(db, "app_state", "match_details_2026_2027");
         fbSetDoc = fbFsMod.setDoc;
 
         fbFsMod.onSnapshot(fbDocRef, function (docSnap) {
@@ -1814,33 +1072,28 @@
         }, function (err) {
           showToast('Cloud sync error: ' + (err && err.message ? err.message : err), 'err', 7000);
         });
-
-        fbFsMod.onSnapshot(fbDetailsDocRef, function (snap) {
-          if (!snap.exists()) return;
-          var cloudDetails = snap.data() || {};
-          var changed = false;
-          Object.keys(cloudDetails).forEach(function (fid) {
-            var remote = cloudDetails[fid];
-            if (!remote || typeof remote !== 'object') return;
-            var local = matchDetailsCache[fid];
-            if (!local || (remote.isFinal && !local.isFinal) || ((remote.fetchedAt || 0) > (local.fetchedAt || 0) && hasAnyDetail(remote))) {
-              matchDetailsCache[fid] = remote;
-              changed = true;
-            }
-          });
-          if (changed) {
-            safeLsSet(LS_KEYS.matchDetails, matchDetailsCache);
-            if (activeModalMatchId) {
-              var openMatch = state.matches.find(function (x) { return x.id === activeModalMatchId; });
-              if (openMatch) renderModalDetails(openMatch, null, null);
-            }
-          }
-        }, function () {
-          fbDetailsDocRef = null;
-        });
       } catch (err) {
         showToast('Running in local mode (cloud sync unavailable)', 'warn', 5000);
       }
+    }
+
+    async function fetchLiveDataJson(force) {
+      var res = await fetch(LIVE_DATA_JSON_URL + '?t=' + Date.now(), {
+        cache: force ? 'no-store' : 'default'
+      });
+      if (res.status === 404) return { status: 'missing', matches: 0 };
+      if (!res.ok) throw new Error('live-data.json HTTP ' + res.status);
+      var payload = await res.json();
+      if (!payload || !Array.isArray(payload.matches)) throw new Error('live-data.json invalid format');
+
+      safeLsSet(LS_KEYS.liveData, payload);
+      applyLiveDataPayload(payload);
+      return {
+        status: 'ok',
+        matches: payload.matches.length,
+        standings: Array.isArray(payload.standings) ? payload.standings.length : 0,
+        updatedAt: payload.updatedAt || null
+      };
     }
 
     async function fetchCategoriesJson(force) {
@@ -1867,56 +1120,9 @@
       });
 
       remoteCategories = cleaned;
-      remoteCategoriesUpdatedAt = (payload && payload.updatedAt) ? payload.updatedAt : new Date().toISOString();
-      safeLsSet(LS_KEYS.categories, { categories: remoteCategories, updatedAt: remoteCategoriesUpdatedAt });
+      safeLsSet(LS_KEYS.categories, { categories: remoteCategories, updatedAt: (payload && payload.updatedAt) || new Date().toISOString() });
       reapplyAllCategories();
       return { status: 'ok', count: Object.keys(cleaned).length, added: added };
-    }
-
-    async function fetchStandingsFromApi(force) {
-      var res = await fetch('https://v3.football.api-sports.io/standings?league=39&season=' + CURRENT_SEASON, {
-        headers: { 'x-apisports-key': API_FOOTBALL_KEY },
-        cache: force ? 'no-store' : 'default'
-      });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      var data = await res.json();
-      var apiErr = extractApiError(data);
-      if (apiErr) throw new Error(apiErr);
-
-      var table = data.response && data.response[0] && data.response[0].league &&
-        data.response[0].league.standings && data.response[0].league.standings[0];
-      if (!Array.isArray(table) || table.length === 0) throw new Error('No standings data returned for 2026/27');
-
-      PREM_STANDINGS_2627 = table.map(function (s) {
-        return {
-          pos: s.rank, n: s.team.name, logo: s.team.logo,
-          p: s.all.played, w: s.all.win, d: s.all.draw, l: s.all.lose,
-          gd: s.goalsDiff, pts: s.points
-        };
-      });
-      safeLsSet(LS_KEYS.standings, { ts: Date.now(), data: PREM_STANDINGS_2627 });
-      cachedStandings = { ts: Date.now(), data: PREM_STANDINGS_2627 };
-      return PREM_STANDINGS_2627.length;
-    }
-
-    async function fetchFixturesFromApi(force) {
-      var res = await fetch('https://v3.football.api-sports.io/fixtures?team=' + ARSENAL_TEAM_ID + '&season=' + CURRENT_SEASON, {
-        headers: { 'x-apisports-key': API_FOOTBALL_KEY },
-        cache: force ? 'no-store' : 'default'
-      });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      var json = await res.json();
-      var apiErr = extractApiError(json);
-      if (apiErr) throw new Error(apiErr);
-
-      if (!Array.isArray(json.response) || json.response.length === 0) {
-        throw new Error('No fixtures returned for 2026/27');
-      }
-
-      safeLsSet(LS_KEYS.fixtures, { ts: Date.now(), data: json.response });
-      cachedFixtures = { ts: Date.now(), data: json.response };
-      mergeApiFixtures(json.response);
-      return json.response.length;
     }
 
     function settleAll(promises) {
@@ -1945,61 +1151,61 @@
         if (btnText) btnText.textContent = 'Refreshing...';
       }
 
-      var now = Date.now();
-      var fixFresh = cachedFixtures && cachedFixtures.ts && (now - cachedFixtures.ts <= AUTO_REFRESH_TTL_MS);
-      var stdFresh = cachedStandings && cachedStandings.ts && (now - cachedStandings.ts <= AUTO_REFRESH_TTL_MS);
-      var shouldHitFixtures = !categoriesOnly && (force || !fixFresh);
-      var shouldHitStandings = !categoriesOnly && (force || !stdFresh);
-
       var tasks = [fetchCategoriesJson(force)];
       var labels = ['categories'];
-      if (shouldHitFixtures) { tasks.push(fetchFixturesFromApi(force)); labels.push('fixtures'); }
-      if (shouldHitStandings) { tasks.push(fetchStandingsFromApi(force)); labels.push('standings'); }
+      if (!categoriesOnly) {
+        tasks.push(fetchLiveDataJson(force));
+        labels.push('liveData');
+      }
 
       var results = await settleAll(tasks);
-      var summaryParts = [];
+      var parts = [];
       var errors = [];
+      var liveMissing = false;
+      var dataStamp = '';
 
       results.forEach(function (r, idx) {
         var label = labels[idx];
         if (r.status === 'rejected') {
           errors.push(label + ': ' + (r.reason && r.reason.message ? r.reason.message : 'Unknown error'));
+        } else if (label === 'liveData') {
+          if (r.value.status === 'ok') {
+            parts.push(r.value.matches + ' matches & PL table');
+            dataStamp = formatUpdatedStamp(r.value.updatedAt);
+          } else {
+            liveMissing = true;
+          }
         } else if (label === 'categories') {
           if (r.value.status === 'ok') {
-            summaryParts.push(r.value.added > 0 ? (r.value.added + ' new categor' + (r.value.added === 1 ? 'y' : 'ies')) : (r.value.count + ' categories checked'));
+            parts.push(r.value.added > 0 ? (r.value.added + ' new categor' + (r.value.added === 1 ? 'y' : 'ies')) : (r.value.count + ' categories'));
           } else if (categoriesOnly) {
-            summaryParts.push('No categories.json found (using built-in + overrides)');
+            parts.push('No categories.json yet (using seed + overrides)');
           }
-        } else if (label === 'fixtures') {
-          summaryParts.push(r.value + ' fixtures');
-        } else if (label === 'standings') {
-          summaryParts.push('PL table');
         }
       });
 
-      var timeStr = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-      if (errors.length && !summaryParts.length) {
-        updateSyncUI('Sync failed (' + timeStr + ')', true);
-      } else if (errors.length) {
-        updateSyncUI('Partial sync: ' + timeStr, true);
-      } else if (shouldHitFixtures || shouldHitStandings || categoriesOnly) {
-        safeLsSet(LS_KEYS.lastSync, { ts: now, label: timeStr });
-        updateSyncUI('Last synced: ' + timeStr, false);
-      } else {
-        var saved = safeLsGet(LS_KEYS.lastSync);
-        if (saved && saved.label) updateSyncUI('Cached (' + saved.label + ')', false);
+      if (errors.length && !parts.length) {
+        updateSyncUI('Refresh failed', 'err');
+      } else if (liveMissing) {
+        updateSyncUI('Awaiting 1st GitHub Action run', 'warn');
+      } else if (dataStamp) {
+        updateSyncUI('Feed updated: ' + dataStamp, 'ok');
+      } else if (parts.length) {
+        updateSyncUI('Checked: ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }), 'ok');
       }
 
       renderAll();
       initCountdown();
 
       if (!silent) {
-        if (errors.length && !summaryParts.length) {
-          showToast('Sync failed — ' + errors.join(' | '), 'err', 7500);
+        if (errors.length && !parts.length) {
+          showToast('Refresh failed — ' + errors.join(' | '), 'err', 7000);
+        } else if (liveMissing) {
+          showToast('live-data.json not found yet. Run the GitHub Action once, wait ~1 min for Pages, then refresh.', 'warn', 7000);
         } else if (errors.length) {
-          showToast('Updated ' + summaryParts.join(', ') + ' · Issue: ' + errors.join(' | '), 'warn', 7500);
+          showToast('Updated ' + parts.join(', ') + ' · Issue: ' + errors.join(' | '), 'warn', 7000);
         } else {
-          showToast('Refreshed: ' + (summaryParts.join(', ') || 'up to date'), 'ok', 4500);
+          showToast('Refreshed: ' + (parts.join(', ') || 'up to date'), 'ok', 4500);
         }
       }
 
@@ -2009,10 +1215,6 @@
         if (btnText) btnText.textContent = 'Refresh Data';
       }
       isRefreshing = false;
-    }
-
-    function fetchLiveScheduleData(showToastFlag) {
-      return refreshAllData({ force: true, silent: !showToastFlag });
     }
 
     function buildCategoryControl(m) {
@@ -2039,7 +1241,7 @@
       if (event) event.stopPropagation();
       var m = state.matches.find(function (x) { return x.id === matchId; });
       if (!m || m.venue !== 'H') return;
-      var key = catKey(m.comp, m.vs);
+      var key = catKey(m.comp, m.vsFull || m.vs);
 
       if (value === 'RESET') {
         state.categoryOverrides[key] = null;
@@ -2060,9 +1262,7 @@
     function openMatchDetails(matchId) {
       var m = state.matches.find(function (x) { return x.id === matchId; });
       if (!m) return;
-
       activeModalMatchId = m.id;
-      activeRatingTeam = 'ars';
 
       document.getElementById('modalCrest').src = m.logo || '';
       document.getElementById('modalVs').textContent = 'Arsenal vs ' + m.vs + ' (' + (m.venue === 'H' ? 'Home' : 'Away') + ')';
@@ -2074,6 +1274,23 @@
         ? '<button class="btn-pass-wa" onclick="shareMatchWhatsApp(\'' + safeId(m.id) + '\', event)">💬 Share Pass</button>'
         : '';
 
+      var statusPretty = m.status === 'played' ? 'Full Time' : (m.status === 'live' ? 'In Play' : (m.status === 'postponed' ? 'Postponed / TBC' : 'Scheduled'));
+      var roundLabel = m.matchday ? ('Matchday ' + m.matchday) : (m.stage ? m.stage.replace(/_/g, ' ') : '—');
+      var priceText = m.venue === 'H' ? (CATEGORY_PRICES[m.cat] || '—') : 'Away cap / opponent pricing';
+
+      var items = [
+        { lbl: 'Status', val: statusPretty },
+        { lbl: 'Score', val: m.score || 'Pending kickoff' },
+        { lbl: 'Half-Time', val: m.htScore || '—' },
+        { lbl: 'Round / Stage', val: roundLabel },
+        { lbl: 'Pass Holder', val: assigned ? ('✓ ' + assigned.name) : 'Unassigned' },
+        { lbl: 'Adult Member Band', val: priceText }
+      ];
+
+      document.getElementById('modalSummaryGrid').innerHTML = items.map(function (it) {
+        return '<div class="summary-item"><div class="s-lbl">' + escapeHtml(it.lbl) + '</div><div class="s-val">' + escapeHtml(it.val) + '</div></div>';
+      }).join('');
+
       var h2hRows = (m.h2h || []).map(function (h) {
         var col = h.result === 'Win' ? '#22c55e' : (h.result === 'Draw' ? '#eab308' : '#ef4444');
         return '<tr><td>' + escapeHtml(h.date) + '</td><td>' + escapeHtml(h.comp) + '</td><td><strong>' + escapeHtml(h.score) + '</strong></td><td><span style="color:' + col + '; font-weight:700;">' + escapeHtml(h.result) + '</span></td></tr>';
@@ -2081,7 +1298,6 @@
       document.getElementById('modalH2H').innerHTML = h2hRows || '<tr><td colspan="4" style="color:var(--text-sub); text-align:center;">No head-to-head history recorded yet.</td></tr>';
 
       document.getElementById('matchModal').classList.add('open');
-      loadMatchDetails(m.id, false);
     }
 
     function toggleTicket(matchId, memberId, event) {
@@ -2090,8 +1306,8 @@
       var current = match ? resolveClaim(match) : state.claims[matchId];
       var nextVal = (current === memberId) ? null : memberId;
       state.claims[matchId] = nextVal;
-      if (match && match.fixtureId && Object.prototype.hasOwnProperty.call(state.claims, 'fix_' + match.fixtureId)) {
-        state.claims['fix_' + match.fixtureId] = null;
+      if (match && match.fdId && Object.prototype.hasOwnProperty.call(state.claims, 'fd_' + match.fdId)) {
+        state.claims['fd_' + match.fdId] = null;
       }
       if (match) match.claimedBy = nextVal;
       saveState();
@@ -2226,16 +1442,20 @@
       countdownInterval = setInterval(updateCountdownDisplay, 1000);
     }
 
+    function isArsenalRow(row) {
+      return row.id === ARSENAL_FD_ID || String(row.n || '').toLowerCase().indexOf('arsenal') !== -1;
+    }
+
     function renderMiniTable() {
       var top4 = PREM_STANDINGS_2627.slice(0, 4);
       document.getElementById('miniTableBody').innerHTML = top4.map(function (row) {
-        return '<tr class="' + (row.n === 'Arsenal' ? 'highlight' : '') + '"><td><strong>' + row.pos + '</strong></td><td><img src="' + row.logo + '" class="mini-crest" alt="" /> ' + escapeHtml(row.n) + '</td><td>' + row.p + '</td><td><strong>' + row.pts + '</strong></td></tr>';
+        return '<tr class="' + (isArsenalRow(row) ? 'highlight' : '') + '"><td><strong>' + row.pos + '</strong></td><td><img src="' + row.logo + '" class="mini-crest" alt="" /> ' + escapeHtml(row.n) + '</td><td>' + row.p + '</td><td><strong>' + row.pts + '</strong></td></tr>';
       }).join('');
     }
 
     function openFullTableModal() {
       document.getElementById('fullTableModalBody').innerHTML = PREM_STANDINGS_2627.map(function (row) {
-        return '<tr style="' + (row.n === 'Arsenal' ? 'background:rgba(219,0,7,0.15); font-weight:bold;' : '') + '"><td><strong>' + row.pos + '</strong></td><td><img src="' + row.logo + '" style="width:16px; height:16px; vertical-align:middle; margin-right:6px;" alt="" /> ' + escapeHtml(row.n) + '</td><td>' + row.p + '</td><td>' + row.w + '</td><td>' + row.d + '</td><td>' + row.l + '</td><td>' + (row.gd > 0 ? '+' + row.gd : row.gd) + '</td><td><strong>' + row.pts + '</strong></td></tr>';
+        return '<tr style="' + (isArsenalRow(row) ? 'background:rgba(219,0,7,0.15); font-weight:bold;' : '') + '"><td><strong>' + row.pos + '</strong></td><td><img src="' + row.logo + '" style="width:16px; height:16px; vertical-align:middle; margin-right:6px;" alt="" /> ' + escapeHtml(row.n) + '</td><td>' + row.p + '</td><td>' + row.w + '</td><td>' + row.d + '</td><td>' + row.l + '</td><td>' + (row.gd > 0 ? '+' + row.gd : row.gd) + '</td><td><strong>' + row.pts + '</strong></td></tr>';
       }).join('');
       document.getElementById('fullTableModal').classList.add('open');
     }
@@ -2264,25 +1484,19 @@
         C: PL_HOME_QUOTA.C - counts.C
       };
       var overQuota = Object.keys(rem).filter(function (k) { return rem[k] < 0; });
-      var totalTbc = counts.TBC + otherTbc;
-
-      if (totalTbc === 0 && overQuota.length === 0) {
+      if (counts.TBC + otherTbc === 0 && overQuota.length === 0) {
         banner.style.display = 'none';
         return;
       }
 
       banner.style.display = 'flex';
       banner.classList.toggle('error', overQuota.length > 0);
-
-      var headline = '';
-      var sub = '';
-      if (overQuota.length > 0) {
-        headline = "⚠️ PL category count exceeds Arsenal's 2026/27 allocation";
-        sub = 'Over quota: ' + overQuota.map(function (k) { return k + ' (+' + Math.abs(rem[k]) + ')'; }).join(', ') + '. Expected 19-game PL split: 5× A, 2× B+, 9× B, 3× C.';
-      } else {
-        headline = counts.TBC + ' home PL fixture' + (counts.TBC === 1 ? '' : 's') + ' awaiting official category' + (otherTbc ? (' (+ ' + otherTbc + ' cup/European TBC)') : '');
-        sub = 'Remaining PL quota: ' + rem.A + '× A, ' + rem['B+'] + '× B+, ' + rem.B + '× B, ' + rem.C + '× C (tap any category badge to update once released)';
-      }
+      var headline = overQuota.length > 0
+        ? "⚠️ PL category count exceeds Arsenal's 2026/27 allocation"
+        : (counts.TBC + ' home PL fixture' + (counts.TBC === 1 ? '' : 's') + ' awaiting official category' + (otherTbc ? (' (+ ' + otherTbc + ' cup/European TBC)') : ''));
+      var sub = overQuota.length > 0
+        ? ('Over quota: ' + overQuota.map(function (k) { return k + ' (+' + Math.abs(rem[k]) + ')'; }).join(', ') + '. Expected 19-game PL split: 5× A, 2× B+, 9× B, 3× C.')
+        : ('Remaining PL quota: ' + rem.A + '× A, ' + rem['B+'] + '× B+, ' + rem.B + '× B, ' + rem.C + '× C (tap any category badge to update once released)');
 
       banner.innerHTML =
         '<div class="tbc-banner-text"><strong>' + escapeHtml(headline) + '</strong><span class="tbc-banner-sub">' + escapeHtml(sub) + '</span></div>' +
@@ -2314,14 +1528,9 @@
         ['CAT_TBC', 'Category TBC Only'],
         ['UNASSIGNED', 'Unassigned Only']
       ];
-      state.members.forEach(function (m) {
-        opts.push([m.id, 'Claimed: ' + m.name]);
-      });
-
-      select.innerHTML = opts.map(function (pair) {
-        return '<option value="' + escapeHtml(pair[0]) + '">' + escapeHtml(pair[1]) + '</option>';
-      }).join('');
-      select.value = opts.some(function (pair) { return pair[0] === cur; }) ? cur : 'ALL';
+      state.members.forEach(function (m) { opts.push([m.id, 'Claimed: ' + m.name]); });
+      select.innerHTML = opts.map(function (p) { return '<option value="' + escapeHtml(p[0]) + '">' + escapeHtml(p[1]) + '</option>'; }).join('');
+      select.value = opts.some(function (p) { return p[0] === cur; }) ? cur : 'ALL';
     }
 
     function renderMatches() {
@@ -2380,6 +1589,7 @@
                 '<div class="match-meta">' + escapeHtml(m.date) + ' • ' + escapeHtml(m.time) + '</div>' +
                 (m.status === 'played' && m.score ? '<div style="font-size:0.75rem; color:#10b981; font-weight:700; margin-top:2px;">FT: ' + escapeHtml(m.score) + '</div>' : '') +
                 (m.status === 'live' && m.score ? '<div style="font-size:0.75rem; color:#ef4444; font-weight:700; margin-top:2px;">🔴 LIVE: ' + escapeHtml(m.score) + '</div>' : '') +
+                (m.status === 'postponed' ? '<div style="font-size:0.75rem; color:#d97706; font-weight:700; margin-top:2px;">Postponed / TBC</div>' : '') +
               '</div>' +
               (m.logo ? '<img src="' + m.logo + '" class="team-crest" alt="' + escapeHtml(m.vs) + '" onerror="this.style.display=\'none\'" />' : '') +
             '</div>' +
@@ -2407,7 +1617,7 @@
               '<span class="loc-tag loc-' + m.venue + '">' + (m.venue === 'H' ? 'HOME' : 'AWAY') + '</span>' +
               '<div class="list-cat-row">' + (isUcl ? '<span class="cat-tag cat-UCL">UCL</span>' : '') + buildCategoryControl(m) + '</div>' +
             '</div>' +
-            '<div><div style="font-weight:700;">vs ' + escapeHtml(m.vs) + '</div><div style="font-size:0.75rem; color:var(--text-sub);">' + escapeHtml(m.comp) + ' • ' + escapeHtml(m.date) + ' (' + escapeHtml(m.time) + ')</div></div>' +
+            '<div><div style="font-weight:700;">vs ' + escapeHtml(m.vs) + (m.status === 'played' && m.score ? ' <span style="color:#10b981; font-size:0.75rem;">(' + escapeHtml(m.score) + ')</span>' : '') + '</div><div style="font-size:0.75rem; color:var(--text-sub);">' + escapeHtml(m.comp) + ' • ' + escapeHtml(m.date) + ' (' + escapeHtml(m.time) + ')</div></div>' +
             (m.logo ? '<img src="' + m.logo + '" class="team-crest" style="width:28px;height:28px;" alt="' + escapeHtml(m.vs) + '" onerror="this.style.display=\'none\'" />' : '<div></div>') +
             '<div style="font-size:0.8rem; font-weight:600; color:' + (assigned ? '#22c55e' : 'var(--text-sub)') + ';">' + (assigned ? ('Claimed: ' + escapeHtml(assigned.name)) : 'Unassigned') + '</div>' +
             '<div class="claim-btns" onclick="event.stopPropagation()">' + claimButtons + '</div>' +
@@ -2476,10 +1686,10 @@
       }
     }
 
-    // Boot immediately without waiting on Firebase or external APIs
     try {
-      var savedSync = safeLsGet(LS_KEYS.lastSync);
-      if (savedSync && savedSync.label) updateSyncUI('Cached (' + savedSync.label + ')', false);
+      if (savedLiveData && savedLiveData.updatedAt) {
+        updateSyncUI('Feed updated: ' + formatUpdatedStamp(savedLiveData.updatedAt), 'ok');
+      }
       reapplyAllCategories();
       reapplyAllClaims();
       renderAll();
@@ -2489,7 +1699,6 @@
       if (eb) { eb.style.display = 'block'; eb.textContent = 'Startup error: ' + bootErr.message; }
     }
 
-    // Connect Firebase Firestore & trigger background refresh (non-blocking)
     initCloudSync();
     refreshAllData({ force: false, silent: true });
   </script>
