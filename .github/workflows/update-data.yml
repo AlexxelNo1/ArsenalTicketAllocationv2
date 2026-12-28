@@ -1,0 +1,171 @@
+name: Update Arsenal Live Data & Categories
+
+on:
+  schedule:
+    - cron: '0 */3 * * *' # Every 3 hours (UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-arsenal-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Fetch live fixtures, PL standings, and match categories
+        env:
+          FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
+        run: |
+          node <<'EOF'
+          const fs = require('node:fs');
+
+          const ARSENAL_FD_ID = 57; // Arsenal FC on football-data.org v4
+          const FD_BASE = 'https://api.football-data.org/v4';
+          const CATEGORIES_URL = 'https://www.arsenal.com/news/match-categories-akM0b6z9Drrk';
+          const SEASON_START = '2026-07-01T00:00:00Z';
+          const SEASON_END = '2027-07-01T00:00:00Z';
+          const VALID_CATS = new Set(['A+', 'A', 'B+', 'B', 'C']);
+
+          const token = process.env.FOOTBALL_DATA_API_KEY;
+          if (!token) {
+            console.error('Missing FOOTBALL_DATA_API_KEY repository secret.');
+            process.exit(1);
+          }
+
+          async function fdFetch(path) {
+            const res = await fetch(`${FD_BASE}${path}`, {
+              headers: { 'X-Auth-Token': token }
+            });
+            if (!res.ok) {
+              const body = await res.text().catch(() => '');
+              throw new Error(`football-data.org ${path} -> HTTP ${res.status}: ${body.slice(0, 200)}`);
+            }
+            return res.json();
+          }
+
+          function compCodeFromLabel(c = '') {
+            const s = String(c).toLowerCase();
+            if (s === 'pl' || s.includes('premier')) return 'PL';
+            if (s === 'cl' || s === 'ucl' || s.includes('champion')) return 'UCL';
+            if (s === 'fac' || s.includes('fa cup')) return 'FAC';
+            if (s === 'flc' || s.includes('efl') || s.includes('carabao') || s.includes('league cup')) return 'EFL';
+            return 'OTHER';
+          }
+
+          function normalizeTeam(name = '') {
+            const cleaned = String(name)
+              .normalize('NFD')
+              .replace(/[\u0300-\u036f]/g, '')
+              .toLowerCase()
+              .replace(/&/g, ' and ')
+              .replace(/['’‘.]/g, '')
+              .replace(/\b(a\s?fc|fc|cf|fk|losc|ssc|sk|balompie)\b/g, ' ')
+              .replace(/[^a-z0-9]+/g, ' ')
+              .trim();
+            const aliases = {
+              'man city': 'manchester city',
+              'man utd': 'manchester united',
+              'man united': 'manchester united',
+              'spurs': 'tottenham hotspur',
+              'tottenham': 'tottenham hotspur',
+              'nottm forest': 'nottingham forest',
+              'brighton': 'brighton and hove albion',
+              'brighton hove albion': 'brighton and hove albion',
+              'leeds': 'leeds united',
+              'newcastle': 'newcastle united',
+              'coventry': 'coventry city',
+              'hull': 'hull city',
+              'ipswich': 'ipswich town',
+              'real madrid cf': 'real madrid',
+              'losc lille': 'lille',
+              'bayern munchen': 'bayern munich',
+              'slavia praha': 'slavia prague'
+            };
+            return aliases[cleaned] || cleaned;
+          }
+
+          const stripHtml = s => s
+            .replace(/<[^>]+>/g, ' ')
+            .replace(/&amp;/g, '&')
+            .replace(/&nbsp;/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+
+          async function updateLiveData() {
+            const matchesJson = await fdFetch(`/teams/${ARSENAL_FD_ID}/matches`);
+            const standingsJson = await fdFetch('/competitions/PL/standings');
+
+            const matches = (matchesJson.matches || [])
+              .filter(m => m.utcDate >= SEASON_START && m.utcDate <= SEASON_END)
+              .map(m => ({
+                fdId: m.id,
+                comp: m.competition?.name || m.competition?.code || 'Competition',
+                compCode: compCodeFromLabel(m.competition?.code || m.competition?.name),
+                utcDate: m.utcDate,
+                status: m.status,
+                matchday: m.matchday ?? null,
+                stage: m.stage || '',
+                homeId: m.homeTeam?.id ?? null,
+                homeName: m.homeTeam?.name || '',
+                homeShort: m.homeTeam?.shortName || m.homeTeam?.name || '',
+                homeCrest: m.homeTeam?.crest || '',
+                awayId: m.awayTeam?.id ?? null,
+                awayName: m.awayTeam?.name || '',
+                awayShort: m.awayTeam?.shortName || m.awayTeam?.name || '',
+                awayCrest: m.awayTeam?.crest || '',
+                scoreHome: m.score?.fullTime?.home ?? null,
+                scoreAway: m.score?.fullTime?.away ?? null,
+                htHome: m.score?.halfTime?.home ?? null,
+                htAway: m.score?.halfTime?.away ?? null
+              }))
+              .sort((a, b) => a.utcDate.localeCompare(b.utcDate));
+
+            const totalTable = (standingsJson.standings || []).find(s => s.type === 'TOTAL')?.table || [];
+            const standings = totalTable.map(r => ({
+              pos: r.position,
+              id: r.team?.id ?? null,
+              n: r.team?.shortName || r.team?.name || '',
+              fullName: r.team?.name || '',
+              logo: r.team?.crest || '',
+              p: r.playedGames,
+              w: r.won,
+              d: r.draw,
+              l: r.lost,
+              gf: r.goalsFor,
+              ga: r.goalsAgainst,
+              gd: r.goalDifference,
+              pts: r.points
+            }));
+
+            if (matches.length === 0 || standings.length === 0) {
+              throw new Error(`Incomplete payload (matches=${matches.length}, standings=${standings.length}).`);
+            }
+
+            const prev = fs.existsSync('live-data.json')
+              ? JSON.parse(fs.readFileSync('live-data.json', 'utf8'))
+              : {};
+
+            const dataChanged =
+              JSON.stringify(prev.matches || []) !== JSON.stringify(matches) ||
+              JSON.stringify(prev.standings || []) !== JSON.stringify(standings);
+
+            if (!dataChanged) {
+              console.log(`No live data changes (${matches.length} matches, ${standings.length} table rows).`);
+              return;
+            }
+
+            const payload = {
+              updatedAt: new Date().toISOString(),
+              season: '2026/27',
+              source: 'football-data.org (v4 free tier)',
+              matches
