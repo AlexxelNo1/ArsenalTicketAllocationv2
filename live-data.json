@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T14:58:08.550Z",
+  "updatedAt": "2026-12-29T19:30:21.237Z",
   "season": "2026/27",
   "source": "football-data.org (v4 free tier)",
   "matches": [
@@ -988,6 +988,21 @@
     },
     {
       "pos": 2,
+      "id": 397,
+      "n": "Brighton Hove",
+      "fullName": "Brighton & Hove Albion FC",
+      "logo": "https://crests.football-data.org/397.png",
+      "p": 18,
+      "w": 10,
+      "d": 4,
+      "l": 4,
+      "gf": 36,
+      "ga": 11,
+      "gd": 25,
+      "pts": 34
+    },
+    {
+      "pos": 3,
       "id": 65,
       "n": "Man City",
       "fullName": "Manchester City FC",
@@ -1000,21 +1015,6 @@
       "ga": 22,
       "gd": 12,
       "pts": 34
-    },
-    {
-      "pos": 3,
-      "id": 397,
-      "n": "Brighton Hove",
-      "fullName": "Brighton & Hove Albion FC",
-      "logo": "https://crests.football-data.org/397.png",
-      "p": 17,
-      "w": 10,
-      "d": 3,
-      "l": 4,
-      "gf": 36,
-      "ga": 11,
-      "gd": 25,
-      "pts": 33
     },
     {
       "pos": 4,
@@ -1052,14 +1052,14 @@
       "n": "Leeds United",
       "fullName": "Leeds United FC",
       "logo": "https://crests.football-data.org/341.png",
-      "p": 17,
+      "p": 18,
       "w": 7,
-      "d": 6,
+      "d": 7,
       "l": 4,
       "gf": 22,
       "ga": 14,
       "gd": 8,
-      "pts": 27
+      "pts": 28
     },
     {
       "pos": 7,
@@ -1078,6 +1078,21 @@
     },
     {
       "pos": 8,
+      "id": 322,
+      "n": "Hull City",
+      "fullName": "Hull City AFC",
+      "logo": "https://crests.football-data.org/322.png",
+      "p": 18,
+      "w": 6,
+      "d": 8,
+      "l": 4,
+      "gf": 23,
+      "ga": 17,
+      "gd": 6,
+      "pts": 26
+    },
+    {
+      "pos": 9,
       "id": 61,
       "n": "Chelsea",
       "fullName": "Chelsea FC",
@@ -1090,21 +1105,6 @@
       "ga": 30,
       "gd": 3,
       "pts": 26
-    },
-    {
-      "pos": 9,
-      "id": 322,
-      "n": "Hull City",
-      "fullName": "Hull City AFC",
-      "logo": "https://crests.football-data.org/322.png",
-      "p": 17,
-      "w": 6,
-      "d": 7,
-      "l": 4,
-      "gf": 23,
-      "ga": 17,
-      "gd": 6,
-      "pts": 25
     },
     {
       "pos": 10,
@@ -1127,14 +1127,14 @@
       "n": "Tottenham",
       "fullName": "Tottenham Hotspur FC",
       "logo": "https://crests.football-data.org/73.png",
-      "p": 17,
+      "p": 18,
       "w": 6,
-      "d": 5,
+      "d": 6,
       "l": 6,
       "gf": 18,
       "ga": 17,
       "gd": 1,
-      "pts": 23
+      "pts": 24
     },
     {
       "pos": 12,
