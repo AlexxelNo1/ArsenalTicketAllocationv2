@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T19:30:21.237Z",
+  "updatedAt": "2026-12-30T01:44:59.773Z",
   "season": "2026/27",
   "source": "football-data.org (v4 free tier)",
   "matches": [
@@ -988,6 +988,21 @@
     },
     {
       "pos": 2,
+      "id": 65,
+      "n": "Man City",
+      "fullName": "Manchester City FC",
+      "logo": "https://crests.football-data.org/65.png",
+      "p": 18,
+      "w": 10,
+      "d": 5,
+      "l": 3,
+      "gf": 34,
+      "ga": 22,
+      "gd": 12,
+      "pts": 35
+    },
+    {
+      "pos": 3,
       "id": 397,
       "n": "Brighton Hove",
       "fullName": "Brighton & Hove Albion FC",
@@ -996,28 +1011,28 @@
       "w": 10,
       "d": 4,
       "l": 4,
-      "gf": 36,
-      "ga": 11,
+      "gf": 37,
+      "ga": 12,
       "gd": 25,
       "pts": 34
     },
     {
-      "pos": 3,
-      "id": 65,
-      "n": "Man City",
-      "fullName": "Manchester City FC",
-      "logo": "https://crests.football-data.org/65.png",
-      "p": 17,
-      "w": 10,
-      "d": 4,
-      "l": 3,
-      "gf": 34,
-      "ga": 22,
-      "gd": 12,
-      "pts": 34
+      "pos": 4,
+      "id": 341,
+      "n": "Leeds United",
+      "fullName": "Leeds United FC",
+      "logo": "https://crests.football-data.org/341.png",
+      "p": 18,
+      "w": 8,
+      "d": 6,
+      "l": 4,
+      "gf": 27,
+      "ga": 14,
+      "gd": 13,
+      "pts": 30
     },
     {
-      "pos": 4,
+      "pos": 5,
       "id": 64,
       "n": "Liverpool",
       "fullName": "Liverpool FC",
@@ -1032,7 +1047,7 @@
       "pts": 30
     },
     {
-      "pos": 5,
+      "pos": 6,
       "id": 58,
       "n": "Aston Villa",
       "fullName": "Aston Villa FC",
@@ -1043,21 +1058,6 @@
       "l": 3,
       "gf": 31,
       "ga": 23,
-      "gd": 8,
-      "pts": 28
-    },
-    {
-      "pos": 6,
-      "id": 341,
-      "n": "Leeds United",
-      "fullName": "Leeds United FC",
-      "logo": "https://crests.football-data.org/341.png",
-      "p": 18,
-      "w": 7,
-      "d": 7,
-      "l": 4,
-      "gf": 22,
-      "ga": 14,
       "gd": 8,
       "pts": 28
     },
@@ -1078,21 +1078,6 @@
     },
     {
       "pos": 8,
-      "id": 322,
-      "n": "Hull City",
-      "fullName": "Hull City AFC",
-      "logo": "https://crests.football-data.org/322.png",
-      "p": 18,
-      "w": 6,
-      "d": 8,
-      "l": 4,
-      "gf": 23,
-      "ga": 17,
-      "gd": 6,
-      "pts": 26
-    },
-    {
-      "pos": 9,
       "id": 61,
       "n": "Chelsea",
       "fullName": "Chelsea FC",
@@ -1107,7 +1092,7 @@
       "pts": 26
     },
     {
-      "pos": 10,
+      "pos": 9,
       "id": 67,
       "n": "Newcastle",
       "fullName": "Newcastle United FC",
@@ -1122,6 +1107,21 @@
       "pts": 25
     },
     {
+      "pos": 10,
+      "id": 322,
+      "n": "Hull City",
+      "fullName": "Hull City AFC",
+      "logo": "https://crests.football-data.org/322.png",
+      "p": 18,
+      "w": 6,
+      "d": 7,
+      "l": 5,
+      "gf": 23,
+      "ga": 22,
+      "gd": 1,
+      "pts": 25
+    },
+    {
       "pos": 11,
       "id": 73,
       "n": "Tottenham",
@@ -1131,8 +1131,8 @@
       "w": 6,
       "d": 6,
       "l": 6,
-      "gf": 18,
-      "ga": 17,
+      "gf": 19,
+      "ga": 18,
       "gd": 1,
       "pts": 24
     },
@@ -1153,6 +1153,21 @@
     },
     {
       "pos": 13,
+      "id": 62,
+      "n": "Everton",
+      "fullName": "Everton FC",
+      "logo": "https://crests.football-data.org/62.png",
+      "p": 18,
+      "w": 4,
+      "d": 7,
+      "l": 7,
+      "gf": 18,
+      "ga": 25,
+      "gd": -7,
+      "pts": 19
+    },
+    {
+      "pos": 14,
       "id": 351,
       "n": "Nottingham",
       "fullName": "Nottingham Forest FC",
@@ -1164,21 +1179,6 @@
       "gf": 17,
       "ga": 23,
       "gd": -6,
-      "pts": 18
-    },
-    {
-      "pos": 14,
-      "id": 62,
-      "n": "Everton",
-      "fullName": "Everton FC",
-      "logo": "https://crests.football-data.org/62.png",
-      "p": 17,
-      "w": 4,
-      "d": 6,
-      "l": 7,
-      "gf": 18,
-      "ga": 25,
-      "gd": -7,
       "pts": 18
     },
     {
