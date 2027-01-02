@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T01:27:55.452Z",
+  "updatedAt": "2027-01-02T01:47:51.378Z",
   "season": "2026/27",
   "source": "football-data.org (v4 free tier)",
   "matches": [
@@ -1018,6 +1018,21 @@
     },
     {
       "pos": 4,
+      "id": 341,
+      "n": "Leeds United",
+      "fullName": "Leeds United FC",
+      "logo": "https://crests.football-data.org/341.png",
+      "p": 19,
+      "w": 9,
+      "d": 6,
+      "l": 4,
+      "gf": 30,
+      "ga": 15,
+      "gd": 15,
+      "pts": 33
+    },
+    {
+      "pos": 5,
       "id": 64,
       "n": "Liverpool",
       "fullName": "Liverpool FC",
@@ -1030,21 +1045,6 @@
       "ga": 19,
       "gd": 10,
       "pts": 33
-    },
-    {
-      "pos": 5,
-      "id": 341,
-      "n": "Leeds United",
-      "fullName": "Leeds United FC",
-      "logo": "https://crests.football-data.org/341.png",
-      "p": 18,
-      "w": 8,
-      "d": 6,
-      "l": 4,
-      "gf": 27,
-      "ga": 14,
-      "gd": 13,
-      "pts": 30
     },
     {
       "pos": 6,
@@ -1172,13 +1172,13 @@
       "n": "Everton",
       "fullName": "Everton FC",
       "logo": "https://crests.football-data.org/62.png",
-      "p": 18,
+      "p": 19,
       "w": 4,
       "d": 7,
-      "l": 7,
-      "gf": 18,
-      "ga": 25,
-      "gd": -7,
+      "l": 8,
+      "gf": 19,
+      "ga": 28,
+      "gd": -9,
       "pts": 19
     },
     {
